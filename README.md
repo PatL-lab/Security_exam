@@ -47,17 +47,20 @@ Study notes can be added incrementally per exam objective in Markdown without mo
 
 ## Deploying to GitHub Pages
 
+- **GitHub Repository**: [`PatL-lab/Security_exam`](https://github.com/PatL-lab/Security_exam)
+- **Live Site (GitHub Pages)**: `https://patl-lab.github.io/Security_exam/`
+
 ### 1. Connect and Push to GitHub
 
-Create a new repository on GitHub, then link and push your local `main` branch:
+Link and push your local `main` branch to the repository:
 
 ```bash
-git remote add origin <your-github-repo-url>
+git remote add origin https://github.com/PatL-lab/Security_exam.git
 git push -u origin main
 ```
 
 ### 2. Enable GitHub Pages
 
-1. Open your repository on GitHub and navigate to **Settings -> Pages**.
+1. Open [`PatL-lab/Security_exam`](https://github.com/PatL-lab/Security_exam) on GitHub and navigate to **Settings -> Pages**.
 2. Under **Build and deployment**, set **Source** to **GitHub Actions** to deploy automatically using [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) on every push to `main` (or via manual `workflow_dispatch`).
    - Alternatively, you can choose **Deploy from a branch** and select `main` with `/ (root)` as the folder.
