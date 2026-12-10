@@ -43,6 +43,14 @@
             { "label": "Directive" }
           ]
         }
+      ],
+      "videos": [
+        { "index": 2, "title": "Security Controls", "videoId": "STM3EUvL7wg", "duration": "11:49", "sourceExam": "SY0-701", "sourceObjective": "1.1" },
+        { "index": 3, "title": "The CIA Triad", "videoId": "SBcDGb9l6yo", "duration": "5:18", "sourceExam": "SY0-701", "sourceObjective": "1.2" },
+        { "index": 4, "title": "Non-repudiation", "videoId": "XxnCxPEllMg", "duration": "7:58", "sourceExam": "SY0-701", "sourceObjective": "1.2" },
+        { "index": 5, "title": "Authentication, Authorization, and Accounting", "videoId": "AhaZtj5P2a8", "duration": "9:04", "sourceExam": "SY0-701", "sourceObjective": "1.2" },
+        { "index": 7, "title": "Zero Trust", "videoId": "zC_Pndpg8-c", "duration": "10:05", "sourceExam": "SY0-701", "sourceObjective": "1.2" },
+        { "index": 8, "title": "Physical Security", "videoId": "YtT8q2mUM9c", "duration": "8:18", "sourceExam": "SY0-701", "sourceObjective": "1.2" }
       ]
     },
     {
@@ -96,6 +104,10 @@
           "id": "1.2.4",
           "label": "Version control"
         }
+      ],
+      "videos": [
+        { "index": 10, "title": "Change Management", "videoId": "48wRbMdHFVI", "duration": "11:22", "sourceExam": "SY0-701", "sourceObjective": "1.3" },
+        { "index": 11, "title": "Technical Change Management", "videoId": "H9TYNjcpl-0", "duration": "10:54", "sourceExam": "SY0-701", "sourceObjective": "1.3" }
       ]
     },
     {
@@ -171,6 +183,16 @@
           "id": "1.3.8",
           "label": "Hashing algorithms"
         }
+      ],
+      "videos": [
+        { "index": 12, "title": "Public Key Infrastructure", "videoId": "xHAMEF7-inQ", "duration": "9:08", "sourceExam": "SY0-701", "sourceObjective": "1.4" },
+        { "index": 13, "title": "Encrypting Data", "videoId": "jpsc4c7lntw", "duration": "9:48", "sourceExam": "SY0-701", "sourceObjective": "1.4" },
+        { "index": 14, "title": "Key Exchange", "videoId": "U6BWn81P5Ec", "duration": "3:39", "sourceExam": "SY0-701", "sourceObjective": "1.4" },
+        { "index": 15, "title": "Encryption Technologies", "videoId": "u61J0xR_XPU", "duration": "6:53", "sourceExam": "SY0-701", "sourceObjective": "1.4" },
+        { "index": 16, "title": "Obfuscation", "videoId": "LfuTMzZke4g", "duration": "8:00", "sourceExam": "SY0-701", "sourceObjective": "1.4" },
+        { "index": 17, "title": "Hashing and Digital Signatures", "videoId": "EcGmQjl6XEo", "duration": "10:25", "sourceExam": "SY0-701", "sourceObjective": "1.4" },
+        { "index": 18, "title": "Blockchain Technology", "videoId": "-wqU_2ToP1M", "duration": "2:22", "sourceExam": "SY0-701", "sourceObjective": "1.4" },
+        { "index": 19, "title": "Certificates", "videoId": "cLa94BZH_9s", "duration": "14:38", "sourceExam": "SY0-701", "sourceObjective": "1.4" }
       ]
     }
   ]

@@ -36,6 +36,10 @@
             { "label": "Common Vulnerabilities and Exposures (CVE)" }
           ]
         }
+      ],
+      "videos": [
+        { "index": 83, "title": "Threat Intelligence", "videoId": "86fruE9jkKk", "duration": "4:46", "sourceExam": "SY0-701", "sourceObjective": "4.3" },
+        { "index": 85, "title": "Analyzing Vulnerabilities", "videoId": "eyVy1gKCuAU", "duration": "10:29", "sourceExam": "SY0-701", "sourceObjective": "4.3" }
       ]
     },
     {
@@ -85,6 +89,9 @@
             { "label": "Level of sophistication/capability" }
           ]
         }
+      ],
+      "videos": [
+        { "index": 20, "title": "Threat Actors", "videoId": "6xUH0t6ugIM", "duration": "10:23", "sourceExam": "SY0-701", "sourceObjective": "2.1" }
       ]
     },
     {
@@ -227,6 +234,12 @@
             { "label": "Near-field communications (NFC)" }
           ]
         }
+      ],
+      "videos": [
+        { "index": 21, "title": "Common Threat Vectors", "videoId": "4lAbGpTDZ18", "duration": "17:14", "sourceExam": "SY0-701", "sourceObjective": "2.2" },
+        { "index": 23, "title": "Impersonation", "videoId": "X3yoNAVuKwA", "duration": "5:52", "sourceExam": "SY0-701", "sourceObjective": "2.2" },
+        { "index": 24, "title": "Watering Hole Attacks", "videoId": "z413PV6l_Ys", "duration": "4:12", "sourceExam": "SY0-701", "sourceObjective": "2.2" },
+        { "index": 36, "title": "Supply Chain Vulnerabilities", "videoId": "WqvCJLpwExY", "duration": "9:12", "sourceExam": "SY0-701", "sourceObjective": "2.3" }
       ]
     },
     {
@@ -333,6 +346,20 @@
           "id": "2.4.21",
           "label": "Public object storage"
         }
+      ],
+      "videoNote": "Covers core vulnerability types; newer SY0-801 attack surface items (such as LLMs, public repositories, and public object storage) expand beyond the SY0-701 playlist.",
+      "videos": [
+        { "index": 28, "title": "Race Conditions", "videoId": "MKptc1lPSw8", "duration": "4:58", "sourceExam": "SY0-701", "sourceObjective": "2.3" },
+        { "index": 29, "title": "Malicious Updates", "videoId": "KbtUrdBy9Yo", "duration": "5:45", "sourceExam": "SY0-701", "sourceObjective": "2.3" },
+        { "index": 30, "title": "Operating System Vulnerabilities", "videoId": "narir8qpGq8", "duration": "4:09", "sourceExam": "SY0-701", "sourceObjective": "2.3" },
+        { "index": 33, "title": "Hardware Vulnerabilities", "videoId": "TaTaEvqjjDM", "duration": "6:27", "sourceExam": "SY0-701", "sourceObjective": "2.3" },
+        { "index": 34, "title": "Virtualization Vulnerabilities", "videoId": "t2JrPrzRDLA", "duration": "5:25", "sourceExam": "SY0-701", "sourceObjective": "2.3" },
+        { "index": 35, "title": "Cloud-specific Vulnerabilities", "videoId": "V2DCYO-sWRQ", "duration": "4:06", "sourceExam": "SY0-701", "sourceObjective": "2.3" },
+        { "index": 37, "title": "Misconfiguration Vulnerabilities", "videoId": "NBKzlUqzVmE", "duration": "7:09", "sourceExam": "SY0-701", "sourceObjective": "2.3" },
+        { "index": 38, "title": "Mobile Device Vulnerabilities", "videoId": "DRfAwwdzYpU", "duration": "3:23", "sourceExam": "SY0-701", "sourceObjective": "2.3" },
+        { "index": 39, "title": "Zero-day Vulnerabilities", "videoId": "FDFxGLnZtoY", "duration": "3:02", "sourceExam": "SY0-701", "sourceObjective": "2.3" },
+        { "index": 47, "title": "Wireless Attacks", "videoId": "tSLqrKhUvts", "duration": "7:55", "sourceExam": "SY0-701", "sourceObjective": "2.4" },
+        { "index": 52, "title": "Cryptographic Attacks", "videoId": "7aJaEQy6Yoc", "duration": "9:31", "sourceExam": "SY0-701", "sourceObjective": "2.4" }
       ]
     },
     {
@@ -436,6 +463,27 @@
             { "label": "Multifactor authentication (MFA) bypass" }
           ]
         }
+      ],
+      "videos": [
+        { "index": 22, "title": "Phishing", "videoId": "9SD6DRCKZFU", "duration": "6:32", "sourceExam": "SY0-701", "sourceObjective": "2.2" },
+        { "index": 25, "title": "Other Social Engineering Attacks", "videoId": "akoDmeV3LQo", "duration": "3:29", "sourceExam": "SY0-701", "sourceObjective": "2.2" },
+        { "index": 26, "title": "Memory Injections", "videoId": "kBcTczu8FsM", "duration": "2:39", "sourceExam": "SY0-701", "sourceObjective": "2.3" },
+        { "index": 27, "title": "Buffer Overflows", "videoId": "0-qeeI5jTqU", "duration": "3:37", "sourceExam": "SY0-701", "sourceObjective": "2.3" },
+        { "index": 31, "title": "SQL Injection", "videoId": "qFUOLkEk8AQ", "duration": "5:09", "sourceExam": "SY0-701", "sourceObjective": "2.3" },
+        { "index": 32, "title": "Cross-site Scripting", "videoId": "PKgw0CLZIhE", "duration": "8:34", "sourceExam": "SY0-701", "sourceObjective": "2.3" },
+        { "index": 40, "title": "An Overview of Malware", "videoId": "-eZs8wjjGGE", "duration": "6:06", "sourceExam": "SY0-701", "sourceObjective": "2.4" },
+        { "index": 41, "title": "Viruses and Worms", "videoId": "Su8ANmAoerU", "duration": "5:54", "sourceExam": "SY0-701", "sourceObjective": "2.4" },
+        { "index": 42, "title": "Spyware and Bloatware", "videoId": "-VmI3xFJw78", "duration": "4:21", "sourceExam": "SY0-701", "sourceObjective": "2.4" },
+        { "index": 43, "title": "Other Malware Types", "videoId": "nu27ovJ5rqw", "duration": "7:32", "sourceExam": "SY0-701", "sourceObjective": "2.4" },
+        { "index": 44, "title": "Physical Attacks", "videoId": "oIpOuTX2HRs", "duration": "4:04", "sourceExam": "SY0-701", "sourceObjective": "2.4" },
+        { "index": 45, "title": "Denial of Service", "videoId": "Z7OntvK--PQ", "duration": "6:07", "sourceExam": "SY0-701", "sourceObjective": "2.4" },
+        { "index": 46, "title": "DNS Attacks", "videoId": "BoxeL5ybOXI", "duration": "8:57", "sourceExam": "SY0-701", "sourceObjective": "2.4" },
+        { "index": 48, "title": "On-path Attacks", "videoId": "M_Af6_8JTuo", "duration": "5:30", "sourceExam": "SY0-701", "sourceObjective": "2.4" },
+        { "index": 49, "title": "Replay Attacks", "videoId": "ai6qS13gKRo", "duration": "5:45", "sourceExam": "SY0-701", "sourceObjective": "2.4" },
+        { "index": 50, "title": "Malicious Code", "videoId": "xDhUBQ_lnUA", "duration": "3:40", "sourceExam": "SY0-701", "sourceObjective": "2.4" },
+        { "index": 51, "title": "Application Attacks", "videoId": "yRSqIGjeb7s", "duration": "11:48", "sourceExam": "SY0-701", "sourceObjective": "2.4" },
+        { "index": 53, "title": "Password Attacks", "videoId": "-ZfbifHwEVE", "duration": "7:16", "sourceExam": "SY0-701", "sourceObjective": "2.4" },
+        { "index": 54, "title": "Indicators of Compromise", "videoId": "x72hG9GvkaQ", "duration": "10:59", "sourceExam": "SY0-701", "sourceObjective": "2.4" }
       ]
     },
     {
@@ -496,7 +544,9 @@
           "id": "2.6.13",
           "label": "Code execution"
         }
-      ]
+      ],
+      "videoNote": "New objective in SY0-801 (V8) — no dedicated AI security video exists in the SY0-701 playlist.",
+      "videos": []
     }
   ]
 }

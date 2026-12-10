@@ -646,7 +646,7 @@ input {
    ========================================================================== */
 
 .domains-section {
-  padding-bottom: 3.5rem;
+  padding-bottom: 2.25rem;
 }
 
 .section-heading-row {
@@ -1542,6 +1542,277 @@ mark.search-hit {
 }
 
 /* ==========================================================================
+   Professor Messer Video Course (Welcome Page & Objective Panels)
+   ========================================================================== */
+
+.video-course-section {
+  padding-bottom: 3.5rem;
+}
+
+.video-course-panel {
+  padding: 1.35rem 1.4rem;
+  background-color: var(--bg-surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.video-course-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.video-course-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.video-course-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem 0.75rem;
+}
+
+.video-course-badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  padding: 0.16rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.video-course-lead {
+  max-width: 70ch;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.video-course-links {
+  margin-top: 1.05rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.video-course-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 0.75rem 0.9rem;
+  background-color: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.video-course-link:hover {
+  background-color: var(--bg-surface-hover);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.video-course-link-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.video-course-link-title {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.38;
+  color: var(--text-primary);
+  min-width: 0;
+}
+
+.video-course-link:hover .video-course-link-title,
+.video-link:hover .video-title {
+  color: var(--accent-primary);
+}
+
+.video-play-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+  flex-shrink: 0;
+  color: var(--accent-primary);
+}
+
+/* Objective Header Video Count Pill */
+.video-count-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.16rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.video-count-pill .video-play-icon {
+  width: 0.72rem;
+  height: 0.72rem;
+}
+
+/* Expanded Objective Panel: Video Lessons Section */
+.objective-videos {
+  margin-top: 1rem;
+  padding-top: 0.95rem;
+  border-top: 1px dashed var(--border-subtle);
+}
+
+.objective-videos-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.objective-videos-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.objective-videos-title {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.objective-videos-meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.video-note {
+  margin-bottom: 0.65rem;
+  padding: 0.58rem 0.8rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--accent-primary);
+  background-color: var(--bg-surface-1);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.video-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.video-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 0.6rem 0.8rem;
+  background-color: var(--bg-surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.video-link:hover {
+  background-color: var(--bg-surface-hover);
+  border-color: var(--border-strong);
+}
+
+.video-link-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.video-title {
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--text-primary);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  transition: color var(--transition-fast);
+}
+
+.video-meta {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.video-source-badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 0.12rem 0.45rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.video-duration {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.video-ext {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  transition: color var(--transition-fast), transform var(--transition-fast);
+}
+
+.video-course-link:hover .video-ext,
+.video-link:hover .video-ext {
+  color: var(--accent-primary);
+  transform: translate(1px, -1px);
+}
+
+/* ==========================================================================
    Responsive Breakpoints (Down to 360px with zero horizontal overflow)
    ========================================================================== */
 
@@ -1565,6 +1836,10 @@ mark.search-hit {
 
   .domain-card:last-child:nth-child(odd) {
     grid-column: auto;
+  }
+
+  .video-course-links {
+    grid-template-columns: 1fr;
   }
 
   .domain-pagination {
@@ -1594,6 +1869,10 @@ mark.search-hit {
     display: none;
   }
 
+  .domain-card-meta {
+    flex-wrap: wrap;
+  }
+
   .objective-toggle {
     flex-direction: column;
     align-items: flex-start;
@@ -1603,11 +1882,32 @@ mark.search-hit {
 
   .objective-right {
     width: 100%;
-    justify-content: space-between;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .objective-right .objective-chevron {
+    margin-left: auto;
   }
 
   .objective-panel {
     padding: 0.85rem;
+  }
+
+  .video-course-panel {
+    padding: 1.05rem;
+  }
+
+  .video-course-link,
+  .video-link {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+  }
+
+  .video-meta {
+    width: 100%;
+    padding-left: 1.4rem;
   }
 }
 

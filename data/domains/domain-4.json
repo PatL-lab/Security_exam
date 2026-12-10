@@ -135,6 +135,136 @@
             { "label": "Security-enhanced Linux (SELinux)" }
           ]
         }
+      ],
+      "videos": [
+        {
+          "index": 9,
+          "title": "Deception and Disruption",
+          "videoId": "X_qfMVty4ts",
+          "duration": "4:31",
+          "sourceExam": "SY0-701",
+          "sourceObjective": "1.2"
+        },
+        {
+          "index": 55,
+          "title": "Segmentation and Access Control",
+          "videoId": "yDeDGCh_PDs",
+          "duration": "6:06",
+          "sourceExam": "SY0-701",
+          "sourceObjective": "2.5"
+        },
+        {
+          "index": 56,
+          "title": "Mitigation Techniques",
+          "videoId": "Fc8ZJfmapbI",
+          "duration": "6:51",
+          "sourceExam": "SY0-701",
+          "sourceObjective": "2.5"
+        },
+        {
+          "index": 57,
+          "title": "Hardening Techniques",
+          "videoId": "wXoC46Qr_9Q",
+          "duration": "12:11",
+          "sourceExam": "SY0-701",
+          "sourceObjective": "2.5"
+        },
+        {
+          "index": 63,
+          "title": "Intrusion Prevention",
+          "videoId": "7QuYupuic3Q",
+          "duration": "5:14",
+          "sourceExam": "SY0-701",
+          "sourceObjective": "3.2"
+        },
+        {
+          "index": 66,
+          "title": "Firewall Types",
+          "videoId": "mq1HRM-zGtQ",
+          "duration": "8:00",
+          "sourceExam": "SY0-701",
+          "sourceObjective": "3.2"
+        },
+        {
+          "index": 76,
+          "title": "Secure Baselines",
+          "videoId": "BWPJD9Eb9iE",
+          "duration": "4:11",
+          "sourceExam": "SY0-701",
+          "sourceObjective": "4.1"
+        },
+        {
+          "index": 77,
+          "title": "Hardening Targets",
+          "videoId": "YQKbs0ug0XQ",
+          "duration": "10:11",
+          "sourceExam": "SY0-701",
+          "sourceObjective": "4.1"
+        },
+        {
+          "index": 78,
+          "title": "Securing Wireless and Mobile",
+          "videoId": "iAR6SgvtezY",
+          "duration": "8:58",
+          "sourceExam": "SY0-701",
+          "sourceObjective": "4.1"
+        },
+        {
+          "index": 79,
+          "title": "Wireless Security Settings",
+          "videoId": "KaqKoKNEKnE",
+          "duration": "10:55",
+          "sourceExam": "SY0-701",
+          "sourceObjective": "4.1"
+        },
+        {
+          "index": 80,
+          "title": "Application Security",
+          "videoId": "fFvXy3WkLpA",
+          "duration": "8:26",
+          "sourceExam": "SY0-701",
+          "sourceObjective": "4.1"
+        },
+        {
+          "index": 89,
+          "title": "Firewalls",
+          "videoId": "VgNyh4HEqSU",
+          "duration": "11:31",
+          "sourceExam": "SY0-701",
+          "sourceObjective": "4.5"
+        },
+        {
+          "index": 90,
+          "title": "Web Filtering",
+          "videoId": "I_c0D49uCwQ",
+          "duration": "10:00",
+          "sourceExam": "SY0-701",
+          "sourceObjective": "4.5"
+        },
+        {
+          "index": 91,
+          "title": "Operating System Security",
+          "videoId": "4dpTyRM6BU8",
+          "duration": "3:22",
+          "sourceExam": "SY0-701",
+          "sourceObjective": "4.5"
+        },
+        {
+          "index": 93,
+          "title": "Email Security",
+          "videoId": "v6ht9efsnRI",
+          "duration": "7:05",
+          "sourceExam": "SY0-701",
+          "sourceObjective": "4.5"
+        },
+        {
+          "index": 95,
+          "title": "Endpoint Security",
+          "videoId": "83pCkSSj1IQ",
+          "duration": "9:25",
+          "sourceExam": "SY0-701",
+          "sourceObjective": "4.5"
+        }
       ]
     },
     {
@@ -166,6 +296,16 @@
         {
           "id": "4.2.6",
           "label": "Disposal/decommissioning"
+        }
+      ],
+      "videos": [
+        {
+          "index": 81,
+          "title": "Asset Management",
+          "videoId": "BJ2UMB4a04g",
+          "duration": "8:37",
+          "sourceExam": "SY0-701",
+          "sourceObjective": "4.2"
         }
       ]
     },
@@ -214,6 +354,40 @@
               ]
             }
           ]
+        }
+      ],
+      "videos": [
+        {
+          "index": 82,
+          "title": "Vulnerability Scanning",
+          "videoId": "9B0mtWk_AM0",
+          "duration": "7:45",
+          "sourceExam": "SY0-701",
+          "sourceObjective": "4.3"
+        },
+        {
+          "index": 84,
+          "title": "Penetration Testing",
+          "videoId": "-LevHAzXgFs",
+          "duration": "6:21",
+          "sourceExam": "SY0-701",
+          "sourceObjective": "4.3"
+        },
+        {
+          "index": 85,
+          "title": "Analyzing Vulnerabilities",
+          "videoId": "eyVy1gKCuAU",
+          "duration": "10:29",
+          "sourceExam": "SY0-701",
+          "sourceObjective": "4.3"
+        },
+        {
+          "index": 86,
+          "title": "Vulnerability Remediation",
+          "videoId": "P9xakfmX70c",
+          "duration": "8:45",
+          "sourceExam": "SY0-701",
+          "sourceObjective": "4.3"
         }
       ]
     },
@@ -283,6 +457,32 @@
         {
           "id": "4.4.8",
           "label": "Network management systems"
+        }
+      ],
+      "videos": [
+        {
+          "index": 87,
+          "title": "Security Monitoring",
+          "videoId": "np2WI_rM-Ok",
+          "duration": "10:27",
+          "sourceExam": "SY0-701",
+          "sourceObjective": "4.4"
+        },
+        {
+          "index": 88,
+          "title": "Security Tools",
+          "videoId": "nNiNTviiacU",
+          "duration": "14:06",
+          "sourceExam": "SY0-701",
+          "sourceObjective": "4.4"
+        },
+        {
+          "index": 94,
+          "title": "Monitoring Data",
+          "videoId": "ZDJ-BLPLWq4",
+          "duration": "7:25",
+          "sourceExam": "SY0-701",
+          "sourceObjective": "4.5"
         }
       ]
     },
@@ -397,6 +597,40 @@
             }
           ]
         }
+      ],
+      "videos": [
+        {
+          "index": 96,
+          "title": "Identity and Access Management",
+          "videoId": "ZoOyyqhptik",
+          "duration": "12:46",
+          "sourceExam": "SY0-701",
+          "sourceObjective": "4.6"
+        },
+        {
+          "index": 97,
+          "title": "Access Controls",
+          "videoId": "9ANHcZwJfdQ",
+          "duration": "7:49",
+          "sourceExam": "SY0-701",
+          "sourceObjective": "4.6"
+        },
+        {
+          "index": 98,
+          "title": "Multifactor Authentication",
+          "videoId": "MpIzA4fNWew",
+          "duration": "4:30",
+          "sourceExam": "SY0-701",
+          "sourceObjective": "4.6"
+        },
+        {
+          "index": 99,
+          "title": "Password Security",
+          "videoId": "eMOe-PLBy1k",
+          "duration": "6:22",
+          "sourceExam": "SY0-701",
+          "sourceObjective": "4.6"
+        }
       ]
     },
     {
@@ -471,7 +705,18 @@
             { "label": "Integrations" }
           ]
         }
-      ]
+      ],
+      "videos": [
+        {
+          "index": 100,
+          "title": "Scripting and Automation",
+          "videoId": "R9ojg881dLs",
+          "duration": "8:20",
+          "sourceExam": "SY0-701",
+          "sourceObjective": "4.7"
+        }
+      ],
+      "videoNote": "Covers core scripting and automation; AI SecOps capabilities (agentic, predictive analysis, AI-augmented baselines) are new in SY0-801."
     },
     {
       "id": "4.7",
@@ -545,6 +790,32 @@
             { "label": "Post-incident reporting (PIR)" }
           ]
         }
+      ],
+      "videos": [
+        {
+          "index": 101,
+          "title": "Incident Response",
+          "videoId": "X2UiMLxRdhE",
+          "duration": "9:14",
+          "sourceExam": "SY0-701",
+          "sourceObjective": "4.8"
+        },
+        {
+          "index": 102,
+          "title": "Incident Planning",
+          "videoId": "CYFe16lCRMk",
+          "duration": "6:50",
+          "sourceExam": "SY0-701",
+          "sourceObjective": "4.8"
+        },
+        {
+          "index": 103,
+          "title": "Digital Forensics",
+          "videoId": "UtDWApdO8Zk",
+          "duration": "9:54",
+          "sourceExam": "SY0-701",
+          "sourceObjective": "4.8"
+        }
       ]
     },
     {
@@ -613,6 +884,16 @@
         {
           "id": "4.8.6",
           "label": "Log-parsing techniques"
+        }
+      ],
+      "videos": [
+        {
+          "index": 104,
+          "title": "Log Data",
+          "videoId": "EDru1LTYDJw",
+          "duration": "13:41",
+          "sourceExam": "SY0-701",
+          "sourceObjective": "4.9"
         }
       ]
     }

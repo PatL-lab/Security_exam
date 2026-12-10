@@ -67,5 +67,23 @@
       "dataFile": "data/domains/domain-5.json",
       "summary": "GRC artifacts, risk management, third-party vendor oversight, compliance, audits, and security awareness."
     }
-  ]
+  ],
+  "videoCourse": {
+    "provider": "Professor Messer",
+    "title": "CompTIA SY0-701 Security+ Training Course",
+    "sourceExam": "SY0-701",
+    "playlistId": "PLG49S3nxzAnl4QDVqK-hOnoqcSKEIDDuv",
+    "playlistUrl": "https://www.youtube.com/playlist?list=PLG49S3nxzAnl4QDVqK-hOnoqcSKEIDDuv",
+    "videoCount": 121,
+    "totalDuration": "15h 11m",
+    "note": "Videos from Professor Messer's complete SY0-701 (V7) course are mapped by topic to matching SY0-801 objectives. New SY0-801-only areas (such as 2.6 AI Security) are noted explicitly.",
+    "introVideo": {
+      "index": 1,
+      "title": "How to Pass Your SY0-701 Security+ Exam in 2026",
+      "videoId": "KiEptGbnEBc",
+      "duration": "10:07",
+      "sourceExam": "SY0-701",
+      "sourceObjective": "Intro"
+    }
+  }
 }

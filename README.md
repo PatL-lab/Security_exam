@@ -8,6 +8,7 @@ An interactive study guide for the **CompTIA Security+ V8 (`SY0-801`, Exam Objec
 - **Dedicated Per-Domain Pages**: Collapsible sections displaying verbatim official exam objectives and sub-topics.
 - **Local Progress Tracking**: Persists objective study completion state in browser `localStorage`.
 - **Dark / Light Theme Toggle**: Switch cleanly between dark and light reading themes.
+- **Professor Messer Video Course**: Integrated `SY0-701` video links mapped by topic under each matching `SY0-801` objective.
 - **Markdown-Ready Notes Architecture**: Drop-in `content/` directory prepared for rich per-objective study notes.
 
 ## Directory Layout

@@ -66,6 +66,12 @@
             { "label": "Risk" }
           ]
         }
+      ],
+      "videos": [
+        { "index": 58, "title": "Cloud Infrastructures", "videoId": "8qpQ8Q6xxiU", "duration": "9:56", "sourceExam": "SY0-701", "sourceObjective": "3.1" },
+        { "index": 59, "title": "Network Infrastructure Concepts", "videoId": "jd001Hj7XWM", "duration": "6:56", "sourceExam": "SY0-701", "sourceObjective": "3.1" },
+        { "index": 60, "title": "Other Infrastructure Concepts", "videoId": "HDiNPPrGhzE", "duration": "14:24", "sourceExam": "SY0-701", "sourceObjective": "3.1" },
+        { "index": 61, "title": "Infrastructure Considerations", "videoId": "Ap3Z_0ZdqpQ", "duration": "13:48", "sourceExam": "SY0-701", "sourceObjective": "3.1" }
       ]
     },
     {
@@ -132,6 +138,13 @@
           "id": "3.2.5",
           "label": "Failure modes"
         }
+      ],
+      "videos": [
+        { "index": 62, "title": "Secure Infrastructures", "videoId": "l64La1xYXL4", "duration": "5:54", "sourceExam": "SY0-701", "sourceObjective": "3.2" },
+        { "index": 64, "title": "Network Appliances", "videoId": "WlOslEy3ztg", "duration": "11:56", "sourceExam": "SY0-701", "sourceObjective": "3.2" },
+        { "index": 65, "title": "Port Security", "videoId": "QhLQ6J4satw", "duration": "3:50", "sourceExam": "SY0-701", "sourceObjective": "3.2" },
+        { "index": 67, "title": "Secure Communication", "videoId": "uU3e_ntg-3g", "duration": "9:55", "sourceExam": "SY0-701", "sourceObjective": "3.2" },
+        { "index": 92, "title": "Secure Protocols", "videoId": "9NAKCyOtFH0", "duration": "4:47", "sourceExam": "SY0-701", "sourceObjective": "4.5" }
       ]
     },
     {
@@ -231,6 +244,12 @@
             { "label": "Legal data" }
           ]
         }
+      ],
+      "videos": [
+        { "index": 68, "title": "Data Types and Classifications", "videoId": "R0W0_gZCVzk", "duration": "5:54", "sourceExam": "SY0-701", "sourceObjective": "3.3" },
+        { "index": 69, "title": "States of Data", "videoId": "71RQaYQ4QSw", "duration": "6:07", "sourceExam": "SY0-701", "sourceObjective": "3.3" },
+        { "index": 70, "title": "Protecting Data", "videoId": "leX_Qa7wqB4", "duration": "14:28", "sourceExam": "SY0-701", "sourceObjective": "3.3" },
+        { "index": 109, "title": "Data Roles and Responsibilities", "videoId": "gxNi-04yP8Q", "duration": "2:27", "sourceExam": "SY0-701", "sourceObjective": "5.1" }
       ]
     },
     {
@@ -323,6 +342,13 @@
             { "label": "Mean time between failures (MTBF)" }
           ]
         }
+      ],
+      "videos": [
+        { "index": 71, "title": "Resiliency", "videoId": "sb0dRaQbuBA", "duration": "9:42", "sourceExam": "SY0-701", "sourceObjective": "3.4" },
+        { "index": 72, "title": "Capacity Planning", "videoId": "WGlT6-gNwqY", "duration": "3:53", "sourceExam": "SY0-701", "sourceObjective": "3.4" },
+        { "index": 73, "title": "Recovery Testing", "videoId": "IhT7Odu4xHc", "duration": "5:18", "sourceExam": "SY0-701", "sourceObjective": "3.4" },
+        { "index": 74, "title": "Backups", "videoId": "8mGSwRScqIM", "duration": "12:16", "sourceExam": "SY0-701", "sourceObjective": "3.4" },
+        { "index": 75, "title": "Power Resiliency", "videoId": "-EY45MimSBM", "duration": "4:02", "sourceExam": "SY0-701", "sourceObjective": "3.4" }
       ]
     }
   ]

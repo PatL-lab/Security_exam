@@ -63,6 +63,40 @@
             { "label": "Privacy" }
           ]
         }
+      ],
+      "videos": [
+        {
+          "index": 105,
+          "title": "Security Policies",
+          "videoId": "5kY9kvzeWjA",
+          "duration": "11:02",
+          "sourceExam": "SY0-701",
+          "sourceObjective": "5.1"
+        },
+        {
+          "index": 106,
+          "title": "Security Standards",
+          "videoId": "jBvdRpXaomk",
+          "duration": "5:36",
+          "sourceExam": "SY0-701",
+          "sourceObjective": "5.1"
+        },
+        {
+          "index": 107,
+          "title": "Security Procedures",
+          "videoId": "vJINnOZyQNg",
+          "duration": "7:02",
+          "sourceExam": "SY0-701",
+          "sourceObjective": "5.1"
+        },
+        {
+          "index": 108,
+          "title": "Security Considerations",
+          "videoId": "4tGFraaP48Q",
+          "duration": "4:52",
+          "sourceExam": "SY0-701",
+          "sourceObjective": "5.1"
+        }
       ]
     },
     {
@@ -132,6 +166,40 @@
             { "label": "Annualized rate of occurrence (ARO)" }
           ]
         }
+      ],
+      "videos": [
+        {
+          "index": 110,
+          "title": "Risk Management",
+          "videoId": "cLhUMoQS1a8",
+          "duration": "3:30",
+          "sourceExam": "SY0-701",
+          "sourceObjective": "5.2"
+        },
+        {
+          "index": 111,
+          "title": "Risk Analysis",
+          "videoId": "Ykx7t54y-oo",
+          "duration": "9:13",
+          "sourceExam": "SY0-701",
+          "sourceObjective": "5.2"
+        },
+        {
+          "index": 112,
+          "title": "Risk Management Strategies",
+          "videoId": "pmyuWY7Pbag",
+          "duration": "3:12",
+          "sourceExam": "SY0-701",
+          "sourceObjective": "5.2"
+        },
+        {
+          "index": 113,
+          "title": "Business Impact Analysis",
+          "videoId": "myI-v3mj7Kc",
+          "duration": "2:55",
+          "sourceExam": "SY0-701",
+          "sourceObjective": "5.2"
+        }
       ]
     },
     {
@@ -195,6 +263,24 @@
           "id": "5.3.5",
           "label": "Rules of engagement"
         }
+      ],
+      "videos": [
+        {
+          "index": 114,
+          "title": "Third-party Risk Assessment",
+          "videoId": "13KNjPexnEI",
+          "duration": "11:36",
+          "sourceExam": "SY0-701",
+          "sourceObjective": "5.3"
+        },
+        {
+          "index": 115,
+          "title": "Agreement Types",
+          "videoId": "HSZxjj1YAh8",
+          "duration": "5:19",
+          "sourceExam": "SY0-701",
+          "sourceObjective": "5.3"
+        }
       ]
     },
     {
@@ -253,6 +339,24 @@
             { "label": "Legal orders" },
             { "label": "Data retention requirements" }
           ]
+        }
+      ],
+      "videos": [
+        {
+          "index": 116,
+          "title": "Compliance",
+          "videoId": "IjJf4jLtONQ",
+          "duration": "8:06",
+          "sourceExam": "SY0-701",
+          "sourceObjective": "5.4"
+        },
+        {
+          "index": 117,
+          "title": "Privacy",
+          "videoId": "WGXrbAh0LUI",
+          "duration": "5:22",
+          "sourceExam": "SY0-701",
+          "sourceObjective": "5.4"
         }
       ]
     },
@@ -350,6 +454,32 @@
           "id": "5.5.7",
           "label": "Behavioral testing"
         }
+      ],
+      "videos": [
+        {
+          "index": 6,
+          "title": "Gap Analysis",
+          "videoId": "cuTVyyS5C7M",
+          "duration": "6:45",
+          "sourceExam": "SY0-701",
+          "sourceObjective": "1.2"
+        },
+        {
+          "index": 118,
+          "title": "Audits and Assessments",
+          "videoId": "uo2Yw720mv4",
+          "duration": "2:49",
+          "sourceExam": "SY0-701",
+          "sourceObjective": "5.5"
+        },
+        {
+          "index": 119,
+          "title": "Penetration Tests",
+          "videoId": "wEMzVfwBiWY",
+          "duration": "5:29",
+          "sourceExam": "SY0-701",
+          "sourceObjective": "5.5"
+        }
       ]
     },
     {
@@ -401,6 +531,24 @@
             { "label": "Situational awareness" },
             { "label": "Operational security" }
           ]
+        }
+      ],
+      "videos": [
+        {
+          "index": 120,
+          "title": "Security Awareness",
+          "videoId": "W_Npxwk4fbI",
+          "duration": "6:45",
+          "sourceExam": "SY0-701",
+          "sourceObjective": "5.6"
+        },
+        {
+          "index": 121,
+          "title": "User Training",
+          "videoId": "WQRZMMLUkGE",
+          "duration": "4:31",
+          "sourceExam": "SY0-701",
+          "sourceObjective": "5.6"
         }
       ]
     }

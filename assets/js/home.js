@@ -117,6 +117,77 @@ function renderWeightBar(domains) {
   }
 }
 
+const DEFAULT_PLAYLIST_ID = 'PLG49S3nxzAnl4QDVqK-hOnoqcSKEIDDuv';
+
+function countDomainVideos(domainData) {
+  const objectives = Array.isArray(domainData?.objectives) ? domainData.objectives : [];
+  return objectives.reduce(
+    (sum, obj) => sum + (Array.isArray(obj.videos) ? obj.videos.length : 0),
+    0
+  );
+}
+
+function hydrateVideoCourse(examData) {
+  const course = examData?.videoCourse;
+  if (!course) return;
+
+  const playlistId = course.playlistId || DEFAULT_PLAYLIST_ID;
+  const sourceExam = course.sourceExam || 'SY0-701';
+  const totalVideos = course.videoCount ?? course.totalVideos ?? 121;
+  const totalDuration = course.totalDuration || '15h 11m';
+
+  const badgeEl = document.getElementById('video-course-badge');
+  if (badgeEl) {
+    badgeEl.textContent = `${sourceExam} · ${totalVideos} videos · ${totalDuration}`;
+  }
+
+  const descEl = document.getElementById('video-course-description');
+  const noteText = course.description || course.note || course.mappingNote;
+  if (descEl && noteText) {
+    descEl.textContent = noteText;
+  }
+
+  const introLink = document.getElementById('intro-video-link');
+  if (introLink && course.introVideo) {
+    const intro = course.introVideo;
+    if (intro.url) {
+      introLink.href = intro.url;
+    } else if (intro.videoId) {
+      introLink.href = `https://www.youtube.com/watch?v=${encodeURIComponent(intro.videoId)}&list=${encodeURIComponent(playlistId)}`;
+    }
+    const introTitleEl = introLink.querySelector('.video-course-link-title');
+    if (introTitleEl && intro.title) {
+      introTitleEl.textContent = intro.title;
+    }
+    const introBadgeEl = introLink.querySelector('.video-source-badge');
+    if (introBadgeEl) {
+      const derivedBadge = [intro.sourceExam, intro.sourceObjective]
+        .filter(Boolean)
+        .join(' ')
+        .trim();
+      introBadgeEl.textContent =
+        intro.badge || intro.label || derivedBadge || `${sourceExam} Intro`;
+    }
+    const introDurationEl = introLink.querySelector('.video-duration');
+    if (introDurationEl && intro.duration) {
+      introDurationEl.textContent = intro.duration;
+    }
+  }
+
+  const playlistLink = document.getElementById('playlist-link');
+  if (playlistLink) {
+    playlistLink.href =
+      course.playlistUrl ||
+      `https://www.youtube.com/playlist?list=${encodeURIComponent(playlistId)}`;
+    const playlistTitleEl = playlistLink.querySelector('.video-course-link-title');
+    if (playlistTitleEl) {
+      playlistTitleEl.textContent =
+        course.playlistLabel ||
+        `Open Full YouTube Playlist (${totalVideos} videos · ${totalDuration})`;
+    }
+  }
+}
+
 function updateProgressUI(domains) {
   const progress = loadProgress();
   let totalCompletedObjectives = 0;
@@ -126,6 +197,7 @@ function updateProgressUI(domains) {
 
   for (const domain of domains) {
     const stats = getDomainStats(domain.data, progress);
+    const videoCount = countDomainVideos(domain.data);
     totalCompletedObjectives += stats.completedObjectives;
     totalObjectives += stats.totalObjectives;
     totalCompletedTopics += stats.completedTopics;
@@ -135,7 +207,11 @@ function updateProgressUI(domains) {
     if (card) {
       const progressText = card.querySelector('.domain-card-progress-text');
       if (progressText) {
-        progressText.textContent = `${stats.completedObjectives} / ${stats.totalObjectives} objectives studied`;
+        const baseText = `${stats.completedObjectives} / ${stats.totalObjectives} objectives`;
+        progressText.textContent =
+          videoCount > 0
+            ? `${baseText} · ${videoCount} ${videoCount === 1 ? 'video' : 'videos'}`
+            : `${baseText} studied`;
       }
       const summaryEl = card.querySelector('.domain-card-summary');
       if (summaryEl && domain.summary) {
@@ -193,6 +269,7 @@ async function initHomePage() {
 
     const domains = normalizeDomainMeta(examData, domainFiles);
     renderWeightBar(domains);
+    hydrateVideoCourse(examData);
     updateProgressUI(domains);
 
     const resetBtn = document.getElementById('reset-progress-btn');

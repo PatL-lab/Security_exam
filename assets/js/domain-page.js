@@ -46,11 +46,45 @@ const DOMAIN_PAGES = [
   }
 ];
 
+const DEFAULT_PLAYLIST_ID = 'PLG49S3nxzAnl4QDVqK-hOnoqcSKEIDDuv';
+
 const CHEVRON_SVG = `
   <svg class="objective-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <path d="m6 9 6 6 6-6"></path>
   </svg>
 `;
+
+const PLAY_ICON_SVG = `
+  <svg class="video-play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.14-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"></path>
+  </svg>
+`;
+
+function buildVideoUrl(videoId, playlistId) {
+  return `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}&list=${encodeURIComponent(playlistId)}`;
+}
+
+function formatTotalDuration(videos) {
+  if (!Array.isArray(videos) || videos.length === 0) return '';
+  let totalSeconds = 0;
+  for (const video of videos) {
+    const parts = String(video?.duration || '')
+      .trim()
+      .split(':')
+      .map(Number);
+    if (parts.some((n) => Number.isNaN(n))) continue;
+    if (parts.length === 2) {
+      totalSeconds += parts[0] * 60 + parts[1];
+    } else if (parts.length === 3) {
+      totalSeconds += parts[0] * 3600 + parts[1] * 60 + parts[2];
+    }
+  }
+  if (totalSeconds <= 0) return '';
+  const totalMinutes = Math.max(1, Math.round(totalSeconds / 60));
+  const hours = Math.floor(totalMinutes / 60);
+  const minutes = totalMinutes % 60;
+  return hours > 0 ? `${hours}h ${minutes}m` : `${minutes}m`;
+}
 
 function showProtocolNotice(message) {
   const container = document.getElementById('objectives-list');
@@ -101,7 +135,13 @@ function objectiveMatchesQuery(objective, query) {
   if (String(objective.id).toLowerCase().includes(trimmed)) return true;
   if (String(objective.title || '').toLowerCase().includes(trimmed)) return true;
   const topics = Array.isArray(objective.topics) ? objective.topics : [];
-  return topics.some((topic) => itemMatchesQuery(topic, trimmed));
+  if (topics.some((topic) => itemMatchesQuery(topic, trimmed))) return true;
+  const videos = Array.isArray(objective.videos) ? objective.videos : [];
+  return videos.some(
+    (video) =>
+      String(video?.title || '').toLowerCase().includes(trimmed) ||
+      String(video?.sourceObjective || '').toLowerCase().includes(trimmed)
+  );
 }
 
 function appendHighlightedText(element, text, query) {
@@ -259,9 +299,15 @@ async function initDomainPage() {
 
   renderPagination(domainId, examData);
 
+  const playlistId = examData?.videoCourse?.playlistId || DEFAULT_PLAYLIST_ID;
+
   const objectives = Array.isArray(domainData?.objectives)
     ? domainData.objectives
     : [];
+  const totalDomainVideos = objectives.reduce(
+    (sum, obj) => sum + (Array.isArray(obj.videos) ? obj.videos.length : 0),
+    0
+  );
 
   const listEl = document.getElementById('objectives-list');
   const filterInput = document.getElementById('topic-filter');
@@ -290,7 +336,11 @@ async function initDomainPage() {
       progressFillEl.style.width = `${stats.percent}%`;
     }
     if (objStatEl) {
-      objStatEl.textContent = `${stats.completedObjectives} / ${stats.totalObjectives} objectives complete`;
+      const baseText = `${stats.completedObjectives} / ${stats.totalObjectives} objectives complete`;
+      objStatEl.textContent =
+        totalDomainVideos > 0
+          ? `${baseText} · ${totalDomainVideos} ${totalDomainVideos === 1 ? 'video' : 'videos'}`
+          : baseText;
     }
   }
 
@@ -396,6 +446,114 @@ async function initDomainPage() {
     toggleAllBtn.textContent = allExpanded ? 'Collapse all' : 'Expand all';
   }
 
+  function buildObjectiveVideosSection(obj) {
+    const videos = Array.isArray(obj.videos) ? obj.videos : [];
+    const videoNote = obj.videoNote ? String(obj.videoNote) : '';
+    if (videos.length === 0 && !videoNote) {
+      return null;
+    }
+
+    const section = document.createElement('div');
+    section.className = 'objective-videos';
+
+    const headerRow = document.createElement('div');
+    headerRow.className = 'objective-videos-header';
+
+    const titleWrap = document.createElement('div');
+    titleWrap.className = 'objective-videos-title-wrap';
+
+    const heading = document.createElement('span');
+    heading.className = 'objective-videos-title';
+    heading.textContent = 'Video Lessons';
+
+    const badge = document.createElement('span');
+    badge.className = 'video-course-badge';
+    badge.textContent = 'Professor Messer · SY0-701';
+
+    titleWrap.appendChild(heading);
+    titleWrap.appendChild(badge);
+    headerRow.appendChild(titleWrap);
+
+    if (videos.length > 0) {
+      const totalDuration = formatTotalDuration(videos);
+      const countText = `${videos.length} ${videos.length === 1 ? 'video' : 'videos'}`;
+      const metaEl = document.createElement('span');
+      metaEl.className = 'objective-videos-meta';
+      metaEl.textContent = totalDuration ? `${countText} · ${totalDuration}` : countText;
+      headerRow.appendChild(metaEl);
+    }
+
+    section.appendChild(headerRow);
+
+    if (videoNote) {
+      const noteEl = document.createElement('p');
+      noteEl.className = 'video-note';
+      noteEl.textContent = videoNote;
+      section.appendChild(noteEl);
+    }
+
+    if (videos.length > 0) {
+      const list = document.createElement('ul');
+      list.className = 'video-list';
+
+      for (const video of videos) {
+        const li = document.createElement('li');
+        const link = document.createElement('a');
+        link.className = 'video-link';
+        link.href = video.videoId
+          ? buildVideoUrl(video.videoId, playlistId)
+          : video.url || '#';
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+
+        const mainSpan = document.createElement('span');
+        mainSpan.className = 'video-link-main';
+        mainSpan.insertAdjacentHTML('beforeend', PLAY_ICON_SVG);
+
+        const titleSpan = document.createElement('span');
+        titleSpan.className = 'video-title';
+        appendHighlightedText(titleSpan, video.title || '', state.query);
+        mainSpan.appendChild(titleSpan);
+
+        const metaSpan = document.createElement('span');
+        metaSpan.className = 'video-meta';
+
+        const sourceLabel = [video.sourceExam, video.sourceObjective]
+          .filter(Boolean)
+          .join(' ')
+          .trim();
+        if (sourceLabel) {
+          const sourceBadge = document.createElement('span');
+          sourceBadge.className = 'video-source-badge';
+          appendHighlightedText(sourceBadge, sourceLabel, state.query);
+          metaSpan.appendChild(sourceBadge);
+        }
+
+        if (video.duration) {
+          const durationSpan = document.createElement('span');
+          durationSpan.className = 'video-duration';
+          durationSpan.textContent = video.duration;
+          metaSpan.appendChild(durationSpan);
+        }
+
+        const extSpan = document.createElement('span');
+        extSpan.className = 'video-ext';
+        extSpan.setAttribute('aria-hidden', 'true');
+        extSpan.textContent = '↗';
+        metaSpan.appendChild(extSpan);
+
+        link.appendChild(mainSpan);
+        link.appendChild(metaSpan);
+        li.appendChild(link);
+        list.appendChild(li);
+      }
+
+      section.appendChild(list);
+    }
+
+    return section;
+  }
+
   function renderObjectives() {
     if (!listEl) return;
     const progress = loadProgress();
@@ -482,6 +640,14 @@ async function initDomainPage() {
       const rightGroup = document.createElement('span');
       rightGroup.className = 'objective-right';
 
+      const videos = Array.isArray(obj.videos) ? obj.videos : [];
+      if (videos.length > 0) {
+        const videoPill = document.createElement('span');
+        videoPill.className = 'video-count-pill';
+        videoPill.innerHTML = `${PLAY_ICON_SVG}<span>${videos.length} ${videos.length === 1 ? 'video' : 'videos'}</span>`;
+        rightGroup.appendChild(videoPill);
+      }
+
       const counterPill = document.createElement('span');
       counterPill.className = 'topic-counter';
       rightGroup.appendChild(counterPill);
@@ -542,6 +708,11 @@ async function initDomainPage() {
       }
 
       panel.appendChild(topicList);
+
+      const videosSection = buildObjectiveVideosSection(obj);
+      if (videosSection) {
+        panel.appendChild(videosSection);
+      }
 
       // Notes container
       const notesDiv = document.createElement('div');
