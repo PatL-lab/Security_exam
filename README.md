@@ -5,6 +5,7 @@ An interactive study guide for the **CompTIA Security+ V8 (`SY0-801`, Exam Objec
 ## Features
 
 - **Welcome & Overview Page**: Highlights all 5 official exam domains, exam weightings, flashcard counts, and video counts.
+- **Global Cross-Domain Header Search**: Search across all 5 exam domains and 27 objectives (including acronyms, topics, summaries, flashcards, and mapped videos) from any page, with clickable sub-domain links, deep-link highlighting, and automatic tab selection.
 - **Dedicated Per-Domain Pages**: Collapsible objective panels with a 4-tab study workspace (`Topics`, `Summary & Acronyms`, `Flashcards`, `Videos`) and live search highlighting with automatic tab switching to matching results.
 - **Study Cards & Acronym Quiz Mode**: Native per-objective concept summaries, key takeaways, exam tips, and key acronyms with a toggleable quiz mode (`Hide definitions` / individual `Click to reveal`).
 - **Interactive Flip Flashcards**: Per-objective flashcard decks with keyboard-accessible flip (`Space` / `Enter`), Fisher-Yates shuffle, previous/next navigation, and `Show all` Q&A overview.

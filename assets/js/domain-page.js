@@ -1,5 +1,10 @@
 import { initThemeToggle } from './theme.js';
 import {
+  initGlobalSearch,
+  textMatches,
+  appendHighlightedText
+} from './global-search.js';
+import {
   loadProgress,
   setTopicChecked,
   setObjectiveChecked,
@@ -135,57 +140,63 @@ function getSubItems(node) {
   return Array.isArray(children) ? children : [];
 }
 
-function itemMatchesQuery(node, lowerQuery) {
-  if (!lowerQuery) return true;
+function itemMatchesQuery(node, query) {
+  if (!query || !query.trim()) return true;
   if (typeof node === 'string') {
-    return node.toLowerCase().includes(lowerQuery);
+    return textMatches(node, query);
   }
   const label = getTopicLabel(node);
-  if (label.toLowerCase().includes(lowerQuery)) {
+  if (textMatches(label, query)) {
     return true;
   }
-  return getSubItems(node).some((child) => itemMatchesQuery(child, lowerQuery));
+  return getSubItems(node).some((child) => itemMatchesQuery(child, query));
 }
 
-function summaryMatchesQuery(studyCard, lowerQuery) {
-  if (!studyCard || !lowerQuery) return false;
-  if (String(studyCard.summary || '').toLowerCase().includes(lowerQuery)) return true;
-  if (String(studyCard.examTip || '').toLowerCase().includes(lowerQuery)) return true;
+function summaryMatchesQuery(studyCard, query) {
+  if (!studyCard || !query || !query.trim()) return false;
+  if (textMatches(studyCard.summary, query)) return true;
+  if (textMatches(studyCard.examTip, query)) return true;
   const takeaways = Array.isArray(studyCard.keyTakeaways) ? studyCard.keyTakeaways : [];
-  if (takeaways.some((t) => String(t || '').toLowerCase().includes(lowerQuery))) {
+  if (takeaways.some((t) => textMatches(t, query))) {
     return true;
   }
   const acronyms = Array.isArray(studyCard.acronyms) ? studyCard.acronyms : [];
   return acronyms.some(
     (a) =>
-      String(a?.term || '').toLowerCase().includes(lowerQuery) ||
-      String(a?.expansion || '').toLowerCase().includes(lowerQuery) ||
-      String(a?.note || '').toLowerCase().includes(lowerQuery)
+      textMatches(a?.term, query) ||
+      textMatches(a?.expansion, query) ||
+      textMatches(a?.note, query)
   );
 }
 
-function flashcardsMatchQuery(studyCard, lowerQuery) {
-  if (!studyCard || !lowerQuery) return false;
+function acronymMatchesDirectly(studyCard, query) {
+  if (!studyCard || !query || !query.trim()) return false;
+  const acronyms = Array.isArray(studyCard.acronyms) ? studyCard.acronyms : [];
+  return acronyms.some(
+    (a) => textMatches(a?.term, query) || textMatches(a?.expansion, query)
+  );
+}
+
+function flashcardsMatchQuery(studyCard, query) {
+  if (!studyCard || !query || !query.trim()) return false;
   const flashcards = Array.isArray(studyCard.flashcards) ? studyCard.flashcards : [];
   return flashcards.some(
-    (card) =>
-      String(card?.front || '').toLowerCase().includes(lowerQuery) ||
-      String(card?.back || '').toLowerCase().includes(lowerQuery)
+    (card) => textMatches(card?.front, query) || textMatches(card?.back, query)
   );
 }
 
-function videosMatchQuery(objective, lowerQuery) {
-  if (!lowerQuery) return false;
+function videosMatchQuery(objective, query) {
+  if (!query || !query.trim()) return false;
   const videos = Array.isArray(objective?.videos) ? objective.videos : [];
   return videos.some(
     (video) =>
-      String(video?.title || '').toLowerCase().includes(lowerQuery) ||
-      String(video?.sourceObjective || '').toLowerCase().includes(lowerQuery)
+      textMatches(video?.title, query) ||
+      textMatches(video?.sourceObjective, query)
   );
 }
 
 function getTabMatches(objective, studyCard, query) {
-  const trimmed = query.trim().toLowerCase();
+  const trimmed = String(query ?? '').trim();
   if (!trimmed) {
     return { topics: false, summary: false, flashcards: false, videos: false };
   }
@@ -198,42 +209,29 @@ function getTabMatches(objective, studyCard, query) {
   };
 }
 
-function objectiveMatchesQuery(objective, studyCard, query) {
-  const trimmed = query.trim().toLowerCase();
-  if (!trimmed) return true;
-  if (String(objective.id).toLowerCase().includes(trimmed)) return true;
-  if (String(objective.title || '').toLowerCase().includes(trimmed)) return true;
+function selectBestTabForQuery(
+  objective,
+  studyCard,
+  query,
+  preferSummaryForAcronym = false
+) {
+  const trimmed = String(query ?? '').trim();
+  if (!trimmed) return null;
+  if (preferSummaryForAcronym && acronymMatchesDirectly(studyCard, trimmed)) {
+    return 'summary';
+  }
   const matches = getTabMatches(objective, studyCard, trimmed);
-  return matches.topics || matches.summary || matches.flashcards || matches.videos;
+  const tabOrder = ['topics', 'summary', 'flashcards', 'videos'];
+  return tabOrder.find((key) => matches[key]) || null;
 }
 
-function appendHighlightedText(element, text, query) {
-  const str = String(text ?? '');
-  const trimmed = query.trim();
-  if (!trimmed) {
-    element.appendChild(document.createTextNode(str));
-    return;
-  }
-
-  const lowerStr = str.toLowerCase();
-  const lowerQuery = trimmed.toLowerCase();
-  let cursor = 0;
-
-  while (cursor < str.length) {
-    const idx = lowerStr.indexOf(lowerQuery, cursor);
-    if (idx === -1) {
-      element.appendChild(document.createTextNode(str.slice(cursor)));
-      break;
-    }
-    if (idx > cursor) {
-      element.appendChild(document.createTextNode(str.slice(cursor, idx)));
-    }
-    const mark = document.createElement('mark');
-    mark.className = 'search-hit';
-    mark.textContent = str.slice(idx, idx + trimmed.length);
-    element.appendChild(mark);
-    cursor = idx + trimmed.length;
-  }
+function objectiveMatchesQuery(objective, studyCard, query) {
+  const trimmed = String(query ?? '').trim();
+  if (!trimmed) return true;
+  if (textMatches(objective.id, trimmed)) return true;
+  if (textMatches(objective.title, trimmed)) return true;
+  const matches = getTabMatches(objective, studyCard, trimmed);
+  return matches.topics || matches.summary || matches.flashcards || matches.videos;
 }
 
 function buildSubtopicTree(items, query) {
@@ -398,6 +396,7 @@ async function initDomainPage() {
 
   const state = {
     query: '',
+    highlightQuery: new URLSearchParams(window.location.search).get('q') || '',
     statusFilter: 'all',
     expandedIds: new Set(),
     notesCache: new Map(),
@@ -406,6 +405,68 @@ async function initDomainPage() {
     hideAcronymDefs: new Map(),
     revealedAcronyms: new Map()
   };
+
+  function getObjectiveHighlightQuery(obj, studyCard) {
+    if (state.query.trim()) {
+      return state.query;
+    }
+    if (
+      state.highlightQuery.trim() &&
+      objectiveMatchesQuery(obj, studyCard, state.highlightQuery)
+    ) {
+      return state.highlightQuery;
+    }
+    return '';
+  }
+
+  function renderHighlightBanner() {
+    if (!listEl || !listEl.parentNode) return;
+    const existing = document.getElementById('search-highlight-banner');
+    const trimmedHighlight = state.highlightQuery.trim();
+    const hasLocalQuery = state.query.trim().length > 0;
+
+    if (!trimmedHighlight || hasLocalQuery) {
+      if (existing) existing.remove();
+      return;
+    }
+
+    const banner = existing || document.createElement('div');
+    banner.id = 'search-highlight-banner';
+    banner.className = 'search-highlight-banner';
+    banner.setAttribute('role', 'status');
+    banner.innerHTML = '';
+
+    const textSpan = document.createElement('span');
+    textSpan.className = 'search-highlight-text';
+    textSpan.appendChild(
+      document.createTextNode('Highlighted from global search: ')
+    );
+    const quoteStrong = document.createElement('strong');
+    quoteStrong.textContent = `"${trimmedHighlight}"`;
+    textSpan.appendChild(quoteStrong);
+
+    const clearBtn = document.createElement('button');
+    clearBtn.type = 'button';
+    clearBtn.id = 'clear-highlight-btn';
+    clearBtn.className = 'search-highlight-clear';
+    clearBtn.textContent = 'Clear highlight';
+    clearBtn.addEventListener('click', () => {
+      state.highlightQuery = '';
+      window.history.replaceState(
+        null,
+        '',
+        window.location.pathname + window.location.hash
+      );
+      renderObjectives(false);
+    });
+
+    banner.appendChild(textSpan);
+    banner.appendChild(clearBtn);
+
+    if (!existing) {
+      listEl.parentNode.insertBefore(banner, listEl);
+    }
+  }
 
   function getDeckState(objId, cardCount) {
     const existing = state.deckState.get(objId);
@@ -566,7 +627,7 @@ async function initDomainPage() {
     toggleAllBtn.textContent = allExpanded ? 'Collapse all' : 'Expand all';
   }
 
-  function buildTopicsTabPanel(article, obj) {
+  function buildTopicsTabPanel(article, obj, highlightQuery = state.query) {
     const currentProgress = loadProgress();
     const topicList = document.createElement('ul');
     topicList.className = 'topic-list';
@@ -589,13 +650,13 @@ async function initDomainPage() {
       const topicLabel = document.createElement('label');
       topicLabel.className = 'topic-label';
       topicLabel.setAttribute('for', `topic-check-${topicId}`);
-      appendHighlightedText(topicLabel, getTopicLabel(topic), state.query);
+      appendHighlightedText(topicLabel, getTopicLabel(topic), highlightQuery);
 
       checkRow.appendChild(topicCheckbox);
       checkRow.appendChild(topicLabel);
       li.appendChild(checkRow);
 
-      const subTree = buildSubtopicTree(getSubItems(topic), state.query);
+      const subTree = buildSubtopicTree(getSubItems(topic), highlightQuery);
       if (subTree) {
         li.appendChild(subTree);
       }
@@ -612,7 +673,12 @@ async function initDomainPage() {
     return topicList;
   }
 
-  function buildSummaryTabPanel(obj, studyCard, rerenderTabPanel) {
+  function buildSummaryTabPanel(
+    obj,
+    studyCard,
+    rerenderTabPanel,
+    highlightQuery = state.query
+  ) {
     const objId = String(obj.id);
     const wrap = document.createElement('div');
     wrap.className = 'study-summary-panel';
@@ -621,7 +687,7 @@ async function initDomainPage() {
       if (studyCard.summary) {
         const lead = document.createElement('p');
         lead.className = 'study-summary-lead';
-        appendHighlightedText(lead, studyCard.summary, state.query);
+        appendHighlightedText(lead, studyCard.summary, highlightQuery);
         wrap.appendChild(lead);
       }
 
@@ -639,7 +705,7 @@ async function initDomainPage() {
         ul.className = 'study-takeaways';
         for (const point of takeaways) {
           const li = document.createElement('li');
-          appendHighlightedText(li, point, state.query);
+          appendHighlightedText(li, point, highlightQuery);
           ul.appendChild(li);
         }
         takeawaysSection.appendChild(ul);
@@ -655,7 +721,7 @@ async function initDomainPage() {
         tipLabel.textContent = 'Exam Tip';
 
         const tipText = document.createElement('span');
-        appendHighlightedText(tipText, studyCard.examTip, state.query);
+        appendHighlightedText(tipText, studyCard.examTip, highlightQuery);
 
         tipBox.appendChild(tipLabel);
         tipBox.appendChild(tipText);
@@ -710,7 +776,7 @@ async function initDomainPage() {
 
           const termEl = document.createElement('span');
           termEl.className = 'acronym-term';
-          appendHighlightedText(termEl, termText, state.query);
+          appendHighlightedText(termEl, termText, highlightQuery);
 
           const defEl = document.createElement('div');
           defEl.className = 'acronym-def';
@@ -720,14 +786,14 @@ async function initDomainPage() {
 
           if (expansionText) {
             const strong = document.createElement('strong');
-            appendHighlightedText(strong, expansionText, state.query);
+            appendHighlightedText(strong, expansionText, highlightQuery);
             defTextEl.appendChild(strong);
           }
           if (noteText) {
             if (expansionText) {
               defTextEl.appendChild(document.createTextNode(' — '));
             }
-            appendHighlightedText(defTextEl, noteText, state.query);
+            appendHighlightedText(defTextEl, noteText, highlightQuery);
           }
 
           defEl.appendChild(defTextEl);
@@ -788,7 +854,12 @@ async function initDomainPage() {
     return wrap;
   }
 
-  function buildFlashcardsTabPanel(obj, studyCard, rerenderTabPanel) {
+  function buildFlashcardsTabPanel(
+    obj,
+    studyCard,
+    rerenderTabPanel,
+    highlightQuery = state.query
+  ) {
     const objId = String(obj.id);
     const flashcards = Array.isArray(studyCard?.flashcards)
       ? studyCard.flashcards
@@ -872,7 +943,7 @@ async function initDomainPage() {
       appendHighlightedText(
         body,
         deck.flipped ? card.back : card.front,
-        state.query
+        highlightQuery
       );
 
       cardBtn.appendChild(topRow);
@@ -934,7 +1005,7 @@ async function initDomainPage() {
         qTag.className = 'flashcard-all-tag';
         qTag.textContent = `Q${pos + 1}`;
         const qText = document.createElement('span');
-        appendHighlightedText(qText, card.front || '', state.query);
+        appendHighlightedText(qText, card.front || '', highlightQuery);
         qRow.appendChild(qTag);
         qRow.appendChild(qText);
 
@@ -944,7 +1015,7 @@ async function initDomainPage() {
         aTag.className = 'flashcard-all-tag';
         aTag.textContent = 'A';
         const aText = document.createElement('span');
-        appendHighlightedText(aText, card.back || '', state.query);
+        appendHighlightedText(aText, card.back || '', highlightQuery);
         aRow.appendChild(aTag);
         aRow.appendChild(aText);
 
@@ -959,7 +1030,7 @@ async function initDomainPage() {
     return container;
   }
 
-  function buildObjectiveVideosSection(obj) {
+  function buildObjectiveVideosSection(obj, highlightQuery = state.query) {
     const videos = Array.isArray(obj.videos) ? obj.videos : [];
     const videoNote = obj.videoNote ? String(obj.videoNote) : '';
     if (videos.length === 0 && !videoNote) {
@@ -1025,7 +1096,7 @@ async function initDomainPage() {
 
         const titleSpan = document.createElement('span');
         titleSpan.className = 'video-title';
-        appendHighlightedText(titleSpan, video.title || '', state.query);
+        appendHighlightedText(titleSpan, video.title || '', highlightQuery);
         mainSpan.appendChild(titleSpan);
 
         const metaSpan = document.createElement('span');
@@ -1038,7 +1109,7 @@ async function initDomainPage() {
         if (sourceLabel) {
           const sourceBadge = document.createElement('span');
           sourceBadge.className = 'video-source-badge';
-          appendHighlightedText(sourceBadge, sourceLabel, state.query);
+          appendHighlightedText(sourceBadge, sourceLabel, highlightQuery);
           metaSpan.appendChild(sourceBadge);
         }
 
@@ -1067,11 +1138,19 @@ async function initDomainPage() {
     return section;
   }
 
-  function renderObjectiveWorkspace(panel, article, obj, studyCard, autoSwitchOnSearch) {
+  function renderObjectiveWorkspace(
+    panel,
+    article,
+    obj,
+    studyCard,
+    autoSwitchOnSearch,
+    objHighlightQuery = ''
+  ) {
     const objId = String(obj.id);
     const domIdSuffix = objId.replace(/\./g, '-');
-    const hasQuery = state.query.trim().length > 0;
-    const tabMatches = getTabMatches(obj, studyCard, state.query);
+    const hasLocalQuery = state.query.trim().length > 0;
+    const hasHighlight = objHighlightQuery.trim().length > 0;
+    const tabMatches = getTabMatches(obj, studyCard, objHighlightQuery);
 
     const topics = Array.isArray(obj.topics) ? obj.topics : [];
     const acronyms = Array.isArray(studyCard?.acronyms) ? studyCard.acronyms : [];
@@ -1087,7 +1166,7 @@ async function initDomainPage() {
       activeTab = 'topics';
     }
 
-    if (autoSwitchOnSearch && hasQuery && !tabMatches[activeTab]) {
+    if (autoSwitchOnSearch && hasLocalQuery && !tabMatches[activeTab]) {
       const firstMatch = tabOrder.find((key) => tabMatches[key]);
       if (firstMatch) {
         activeTab = firstMatch;
@@ -1139,17 +1218,32 @@ async function initDomainPage() {
       tabPanel.innerHTML = '';
 
       if (currentTab === 'topics') {
-        tabPanel.appendChild(buildTopicsTabPanel(article, obj));
+        tabPanel.appendChild(
+          buildTopicsTabPanel(article, obj, objHighlightQuery)
+        );
       } else if (currentTab === 'summary') {
         tabPanel.appendChild(
-          buildSummaryTabPanel(obj, studyCard, (sel) => renderActiveTabContent(sel))
+          buildSummaryTabPanel(
+            obj,
+            studyCard,
+            (sel) => renderActiveTabContent(sel),
+            objHighlightQuery
+          )
         );
       } else if (currentTab === 'flashcards') {
         tabPanel.appendChild(
-          buildFlashcardsTabPanel(obj, studyCard, (sel) => renderActiveTabContent(sel))
+          buildFlashcardsTabPanel(
+            obj,
+            studyCard,
+            (sel) => renderActiveTabContent(sel),
+            objHighlightQuery
+          )
         );
       } else if (currentTab === 'videos') {
-        const videosSection = buildObjectiveVideosSection(obj);
+        const videosSection = buildObjectiveVideosSection(
+          obj,
+          objHighlightQuery
+        );
         if (videosSection) {
           tabPanel.appendChild(videosSection);
         } else {
@@ -1198,7 +1292,7 @@ async function initDomainPage() {
       if (isActive) {
         btn.classList.add('is-active');
       }
-      if (hasQuery && tabMatches[def.key]) {
+      if (hasHighlight && tabMatches[def.key]) {
         btn.classList.add('has-search-hit');
       }
 
@@ -1245,6 +1339,8 @@ async function initDomainPage() {
 
   function renderObjectives(autoSwitchOnSearch = true) {
     if (!listEl) return;
+    renderHighlightBanner();
+
     const progress = loadProgress();
     const visibleObjectives = getFilteredObjectives();
     const hasQuery = state.query.trim().length > 0;
@@ -1281,6 +1377,7 @@ async function initDomainPage() {
       const objId = String(obj.id);
       const domIdSuffix = objId.replace(/\./g, '-');
       const studyCard = getStudyCard(objId);
+      const objHighlightQuery = getObjectiveHighlightQuery(obj, studyCard);
       const isExpanded = hasQuery || state.expandedIds.has(objId);
       if (isExpanded) {
         state.expandedIds.add(objId);
@@ -1318,11 +1415,11 @@ async function initDomainPage() {
 
       const idSpan = document.createElement('span');
       idSpan.className = 'objective-id';
-      appendHighlightedText(idSpan, objId, state.query);
+      appendHighlightedText(idSpan, objId, objHighlightQuery);
 
       const titleSpan = document.createElement('span');
       titleSpan.className = 'objective-title';
-      appendHighlightedText(titleSpan, obj.title, state.query);
+      appendHighlightedText(titleSpan, obj.title, objHighlightQuery);
 
       titleGroup.appendChild(idSpan);
       titleGroup.appendChild(titleSpan);
@@ -1371,7 +1468,8 @@ async function initDomainPage() {
         article,
         obj,
         studyCard,
-        autoSwitchOnSearch
+        autoSwitchOnSearch,
+        objHighlightQuery
       );
 
       article.appendChild(panel);
@@ -1406,22 +1504,95 @@ async function initDomainPage() {
   function expandHashTarget() {
     const rawHash = window.location.hash.replace(/^#/, '').trim();
     if (!rawHash) return;
+    let decodedHash = rawHash;
+    try {
+      decodedHash = decodeURIComponent(rawHash);
+    } catch {
+      decodedHash = rawHash;
+    }
 
     let targetObj = null;
     for (const obj of objectives) {
       const idStr = String(obj.id);
       const slugId = `obj-${idStr.replace(/\./g, '-')}`;
-      if (rawHash === idStr || rawHash === slugId) {
+      if (decodedHash === idStr || decodedHash === slugId) {
         targetObj = obj;
         break;
       }
     }
 
     if (!targetObj) return;
-    state.expandedIds.add(String(targetObj.id));
+    const objId = String(targetObj.id);
+    state.expandedIds.add(objId);
+
+    const activeHighlight = state.query.trim()
+      ? state.query
+      : state.highlightQuery;
+    if (
+      activeHighlight.trim() &&
+      objectiveMatchesQuery(targetObj, getStudyCard(objId), activeHighlight)
+    ) {
+      const bestTab = selectBestTabForQuery(
+        targetObj,
+        getStudyCard(objId),
+        activeHighlight,
+        !state.query.trim()
+      );
+      if (bestTab) {
+        state.activeTabs.set(objId, bestTab);
+      }
+    }
+
+    renderObjectives(false);
+    const targetEl = document.getElementById(`obj-${objId.replace(/\./g, '-')}`);
+    if (targetEl) {
+      targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function onSameDomainNavigate(objId, query) {
+    const targetId = String(objId);
+    state.query = '';
+    if (filterInput) {
+      filterInput.value = '';
+    }
+    state.highlightQuery = String(query || '').trim();
+
+    const targetObj = objectives.find((obj) => String(obj.id) === targetId);
+    if (targetObj && state.statusFilter !== 'all') {
+      const visible = getFilteredObjectives();
+      if (!visible.some((obj) => String(obj.id) === targetId)) {
+        state.statusFilter = 'all';
+        for (const btn of statusButtons) {
+          const active = btn.dataset.statusFilter === 'all';
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', String(active));
+        }
+      }
+    }
+
+    state.expandedIds.add(targetId);
+    if (targetObj && state.highlightQuery) {
+      const bestTab = selectBestTabForQuery(
+        targetObj,
+        getStudyCard(targetId),
+        state.highlightQuery,
+        true
+      );
+      if (bestTab) {
+        state.activeTabs.set(targetId, bestTab);
+      }
+    }
+
+    window.history.replaceState(
+      null,
+      '',
+      `${window.location.pathname}?q=${encodeURIComponent(state.highlightQuery)}#${targetId}`
+    );
+
     renderObjectives(false);
     const targetEl = document.getElementById(
-      `obj-${String(targetObj.id).replace(/\./g, '-')}`
+      `obj-${targetId.replace(/\./g, '-')}`
     );
     if (targetEl) {
       targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1432,6 +1603,16 @@ async function initDomainPage() {
   if (filterInput) {
     filterInput.addEventListener('input', () => {
       state.query = filterInput.value;
+      if (state.query.trim() && state.highlightQuery) {
+        state.highlightQuery = '';
+        if (window.location.search) {
+          window.history.replaceState(
+            null,
+            '',
+            window.location.pathname + window.location.hash
+          );
+        }
+      }
       renderObjectives(true);
     });
   }
@@ -1469,6 +1650,12 @@ async function initDomainPage() {
       renderObjectives(false);
     });
   }
+
+  initGlobalSearch({
+    basePath: '../',
+    currentDomainId: domainId,
+    onSameDomainNavigate
+  });
 
   updateDomainProgressBar();
   renderObjectives(true);

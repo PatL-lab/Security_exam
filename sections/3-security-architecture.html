@@ -26,6 +26,17 @@
         <span class="exam-badge">SY0-801</span>
       </a>
       <div class="header-actions">
+        <form class="header-search" id="global-search-form" role="search">
+          <label class="sr-only" for="global-search-input">Search all exam domains</label>
+          <input type="search" class="header-search-input" id="global-search-input" placeholder="Search all domains…" autocomplete="off">
+          <button type="submit" class="header-search-btn" id="global-search-btn">Search</button>
+        </form>
+        <button type="button" class="mobile-search-toggle" id="mobile-search-toggle" aria-expanded="false" aria-controls="global-search-form" aria-label="Search all exam domains">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+        </button>
         <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Switch to light theme">
           <span>Light</span>
         </button>
@@ -68,7 +79,7 @@
             <path d="m21 21-4.3-4.3"></path>
           </svg>
           <label class="sr-only" for="topic-filter">Filter objectives and topics</label>
-          <input type="search" class="search-input" id="topic-filter" placeholder="Filter objectives or sub-topics…">
+          <input type="search" class="search-input" id="topic-filter" placeholder="Filter this domain…">
         </div>
 
         <div class="toolbar-controls">

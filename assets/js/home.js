@@ -1,4 +1,5 @@
 import { initThemeToggle } from './theme.js';
+import { initGlobalSearch } from './global-search.js';
 import {
   loadProgress,
   getDomainStats,
@@ -283,6 +284,7 @@ async function fetchOptionalJson(path) {
 
 async function initHomePage() {
   initThemeToggle('theme-toggle');
+  initGlobalSearch({ basePath: '' });
 
   try {
     const [
