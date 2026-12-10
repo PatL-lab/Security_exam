@@ -1,0 +1,502 @@
+{
+  "domainId": "2",
+  "number": "2.0",
+  "title": "Threats, Vulnerabilities, and Attacks",
+  "weight": 24,
+  "objectives": [
+    {
+      "id": "2.1",
+      "title": "Explain characteristics of threats and vulnerabilities.",
+      "notesFile": "content/domain-2/2.1.md",
+      "hasNotes": false,
+      "topics": [
+        {
+          "id": "2.1.1",
+          "label": "Threats",
+          "items": [
+            { "label": "Threat feeds" },
+            { "label": "Likelihood" },
+            { "label": "Impact" },
+            { "label": "Intelligence sources" },
+            { "label": "Life cycle" }
+          ]
+        },
+        {
+          "id": "2.1.2",
+          "label": "Vulnerabilities",
+          "items": [
+            {
+              "label": "Scoring",
+              "items": [
+                { "label": "Common Vulnerability Scoring System (CVSS)" }
+              ]
+            },
+            { "label": "Prioritization" },
+            { "label": "Vulnerability types" },
+            { "label": "Common Vulnerabilities and Exposures (CVE)" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2.2",
+      "title": "Describe common threat actors and motivations.",
+      "notesFile": "content/domain-2/2.2.md",
+      "hasNotes": false,
+      "topics": [
+        {
+          "id": "2.2.1",
+          "label": "Threat actors",
+          "items": [
+            { "label": "Crime syndicate/organized crime" },
+            { "label": "Terrorist" },
+            { "label": "Unskilled attacker" },
+            { "label": "Hacktivist" },
+            { "label": "Insider" },
+            { "label": "Accidental/unintentional" },
+            { "label": "Competitor" },
+            { "label": "State-sponsored" }
+          ]
+        },
+        {
+          "id": "2.2.2",
+          "label": "Motivations",
+          "items": [
+            { "label": "Financial" },
+            { "label": "Influence" },
+            { "label": "Intellectual property" },
+            { "label": "Notoriety" },
+            { "label": "Espionage" },
+            { "label": "Fear/chaos" },
+            { "label": "Extortion" },
+            { "label": "General curiosity" },
+            { "label": "Revenge" },
+            { "label": "Ideological" },
+            { "label": "Political" },
+            { "label": "Ethical" }
+          ]
+        },
+        {
+          "id": "2.2.3",
+          "label": "Attributes of actors",
+          "items": [
+            { "label": "Internal/external" },
+            { "label": "Resources/funding" },
+            { "label": "Level of sophistication/capability" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2.3",
+      "title": "Describe threat vectors and sources.",
+      "notesFile": "content/domain-2/2.3.md",
+      "hasNotes": false,
+      "topics": [
+        {
+          "id": "2.3.1",
+          "label": "Advanced persistent threat (APT)"
+        },
+        {
+          "id": "2.3.2",
+          "label": "Message-based",
+          "items": [
+            { "label": "Email" },
+            { "label": "Short Message Service (SMS)" },
+            { "label": "Rich Communication Services (RCS)" },
+            { "label": "Instant messaging" },
+            { "label": "Collaboration tools" }
+          ]
+        },
+        {
+          "id": "2.3.3",
+          "label": "Image-based",
+          "items": [
+            { "label": "Quick response (QR) codes" },
+            { "label": "Embedded content" },
+            { "label": "Completely Automated Public Turing test to tell Computers and Humans Apart (CAPTCHA)" }
+          ]
+        },
+        {
+          "id": "2.3.4",
+          "label": "Attachment-based",
+          "items": [
+            { "label": "Embedded macros" },
+            { "label": "Rich Text Format (RTF) documents" },
+            { "label": "Portable Document Formats (PDFs)" }
+          ]
+        },
+        {
+          "id": "2.3.5",
+          "label": "Browser-based",
+          "items": [
+            { "label": "Extensions" },
+            { "label": "JavaScript" },
+            { "label": "Password managers" },
+            { "label": "Cookies" },
+            { "label": "Session tokens" }
+          ]
+        },
+        {
+          "id": "2.3.6",
+          "label": "Network-based",
+          "items": [
+            { "label": "Infrastructure devices" },
+            { "label": "Virtualized devices" },
+            { "label": "Session keys" }
+          ]
+        },
+        {
+          "id": "2.3.7",
+          "label": "Remote access",
+          "items": [
+            { "label": "Remote desktop" },
+            { "label": "Virtual Network Computing (VNC)" },
+            { "label": "Virtual private network (VPN)" }
+          ]
+        },
+        {
+          "id": "2.3.8",
+          "label": "Endpoint-based",
+          "items": [
+            { "label": "Mobile devices" },
+            { "label": "Workstations" },
+            { "label": "Servers" },
+            { "label": "Tablets" },
+            { "label": "Trusted devices" },
+            { "label": "Built-in tools" },
+            { "label": "Living-off-the-land tools" }
+          ]
+        },
+        {
+          "id": "2.3.9",
+          "label": "Supply chain-based",
+          "items": [
+            { "label": "Third-party providers" },
+            { "label": "Managed service providers" },
+            { "label": "Logistic providers" },
+            { "label": "Software as a service (SaaS) providers" }
+          ]
+        },
+        {
+          "id": "2.3.10",
+          "label": "External media-based",
+          "items": [
+            { "label": "Malicious Universal Serial Bus (USB)" }
+          ]
+        },
+        {
+          "id": "2.3.11",
+          "label": "Human-based",
+          "items": [
+            { "label": "Impersonation" },
+            { "label": "Contractor" },
+            { "label": "Visitor" },
+            { "label": "Biometric" },
+            { "label": "Watering hole" }
+          ]
+        },
+        {
+          "id": "2.3.12",
+          "label": "Internet of Things (IoT)-based",
+          "items": [
+            { "label": "Cameras" },
+            { "label": "Sensors" },
+            { "label": "Printers" }
+          ]
+        },
+        {
+          "id": "2.3.13",
+          "label": "Operational technology (OT)-based"
+        },
+        {
+          "id": "2.3.14",
+          "label": "Physical-based",
+          "items": [
+            { "label": "Lock and key" },
+            { "label": "Access vestibule" },
+            { "label": "Access passes" }
+          ]
+        },
+        {
+          "id": "2.3.15",
+          "label": "Signal-based",
+          "items": [
+            { "label": "Bluetooth" },
+            { "label": "Radio frequency (RF)" },
+            { "label": "Near-field communications (NFC)" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2.4",
+      "title": "Explain types of vulnerabilities and attack surfaces.",
+      "notesFile": "content/domain-2/2.4.md",
+      "hasNotes": false,
+      "topics": [
+        {
+          "id": "2.4.1",
+          "label": "Unsupported products"
+        },
+        {
+          "id": "2.4.2",
+          "label": "Unpatched systems"
+        },
+        {
+          "id": "2.4.3",
+          "label": "Obsolete systems"
+        },
+        {
+          "id": "2.4.4",
+          "label": "Unmanaged systems"
+        },
+        {
+          "id": "2.4.5",
+          "label": "Ports and services"
+        },
+        {
+          "id": "2.4.6",
+          "label": "Applications",
+          "items": [
+            {
+              "label": "Race conditions",
+              "items": [
+                { "label": "Time-of-check (TOC)" },
+                { "label": "Time-of-use (TOU)" }
+              ]
+            },
+            { "label": "Malicious update" }
+          ]
+        },
+        {
+          "id": "2.4.7",
+          "label": "Code",
+          "items": [
+            { "label": "Hardcoded secrets" },
+            { "label": "Unsafe exception handling" }
+          ]
+        },
+        {
+          "id": "2.4.8",
+          "label": "Operating system (OS)-based"
+        },
+        {
+          "id": "2.4.9",
+          "label": "Virtualization"
+        },
+        {
+          "id": "2.4.10",
+          "label": "Zero-day"
+        },
+        {
+          "id": "2.4.11",
+          "label": "Cryptographic vulnerabilities"
+        },
+        {
+          "id": "2.4.12",
+          "label": "Unmanaged/stale credentials"
+        },
+        {
+          "id": "2.4.13",
+          "label": "Rogue devices"
+        },
+        {
+          "id": "2.4.14",
+          "label": "Shadow IT"
+        },
+        {
+          "id": "2.4.15",
+          "label": "Wireless and low-powered communications"
+        },
+        {
+          "id": "2.4.16",
+          "label": "Large language models (LLMs)"
+        },
+        {
+          "id": "2.4.17",
+          "label": "Identity providers"
+        },
+        {
+          "id": "2.4.18",
+          "label": "Mobile devices"
+        },
+        {
+          "id": "2.4.19",
+          "label": "Misconfiguration"
+        },
+        {
+          "id": "2.4.20",
+          "label": "Public repositories"
+        },
+        {
+          "id": "2.4.21",
+          "label": "Public object storage"
+        }
+      ]
+    },
+    {
+      "id": "2.5",
+      "title": "Given a scenario, analyze indicators of malicious activity.",
+      "notesFile": "content/domain-2/2.5.md",
+      "hasNotes": false,
+      "topics": [
+        {
+          "id": "2.5.1",
+          "label": "Malware attacks",
+          "items": [
+            { "label": "Ransomware" },
+            { "label": "Trojan" },
+            { "label": "Worm" },
+            { "label": "Spyware" },
+            { "label": "Adware" },
+            { "label": "Virus" },
+            { "label": "Rootkit" },
+            { "label": "Keylogger" },
+            { "label": "Logic bomb" },
+            { "label": "Fileless malware" }
+          ]
+        },
+        {
+          "id": "2.5.2",
+          "label": "Physical attacks",
+          "items": [
+            { "label": "Tailgating" },
+            { "label": "Shoulder surfing" },
+            { "label": "Skimming" },
+            { "label": "Forced entry" }
+          ]
+        },
+        {
+          "id": "2.5.3",
+          "label": "Network attacks",
+          "items": [
+            { "label": "Distributed denial of service (DDoS)" },
+            { "label": "Protocol downgrade" },
+            { "label": "Rogue" },
+            { "label": "Sniffing" },
+            { "label": "Spoofing" },
+            { "label": "On-path" },
+            { "label": "Domain Name System (DNS) attacks" },
+            { "label": "Cache poisoning" }
+          ]
+        },
+        {
+          "id": "2.5.4",
+          "label": "Social engineering attacks",
+          "items": [
+            { "label": "Smishing" },
+            { "label": "Vishing" },
+            { "label": "Phishing" },
+            { "label": "Whaling" },
+            { "label": "Spear phishing" },
+            { "label": "Quishing" },
+            { "label": "Impersonation" },
+            { "label": "Deepfake" }
+          ]
+        },
+        {
+          "id": "2.5.5",
+          "label": "Indicators of compromise",
+          "items": [
+            { "label": "Hash" },
+            { "label": "Internet Protocol (IP) address" },
+            { "label": "Domain" },
+            { "label": "Malicious processes" },
+            { "label": "File system artifacts" },
+            { "label": "Timestamp" },
+            { "label": "Log manipulation" },
+            { "label": "Excessive resource consumption" },
+            { "label": "Plaintext strings" },
+            { "label": "Account lockout" },
+            { "label": "Impossible travel" },
+            { "label": "Concurrent sessions" }
+          ]
+        },
+        {
+          "id": "2.5.6",
+          "label": "Application attacks",
+          "items": [
+            { "label": "Injection" },
+            { "label": "Buffer overflow" },
+            { "label": "Replay" },
+            { "label": "Privilege escalation" },
+            { "label": "Forgery" },
+            { "label": "Directory traversal" }
+          ]
+        },
+        {
+          "id": "2.5.7",
+          "label": "Credential attacks",
+          "items": [
+            { "label": "Password spraying" },
+            { "label": "Brute force" },
+            { "label": "User enumeration" },
+            { "label": "Replay" },
+            { "label": "Multifactor authentication (MFA) bypass" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2.6",
+      "title": "Summarize threats and vulnerabilities associated with artificial intelligence (AI) usage.",
+      "notesFile": "content/domain-2/2.6.md",
+      "hasNotes": false,
+      "topics": [
+        {
+          "id": "2.6.1",
+          "label": "Model manipulation"
+        },
+        {
+          "id": "2.6.2",
+          "label": "Poisoning"
+        },
+        {
+          "id": "2.6.3",
+          "label": "Prompt injection"
+        },
+        {
+          "id": "2.6.4",
+          "label": "Data loss"
+        },
+        {
+          "id": "2.6.5",
+          "label": "Bias"
+        },
+        {
+          "id": "2.6.6",
+          "label": "Explainability"
+        },
+        {
+          "id": "2.6.7",
+          "label": "Hallucinations"
+        },
+        {
+          "id": "2.6.8",
+          "label": "Jailbreaking"
+        },
+        {
+          "id": "2.6.9",
+          "label": "Evasion"
+        },
+        {
+          "id": "2.6.10",
+          "label": "Privacy"
+        },
+        {
+          "id": "2.6.11",
+          "label": "Ethical considerations"
+        },
+        {
+          "id": "2.6.12",
+          "label": "Session hijacking"
+        },
+        {
+          "id": "2.6.13",
+          "label": "Code execution"
+        }
+      ]
+    }
+  ]
+}

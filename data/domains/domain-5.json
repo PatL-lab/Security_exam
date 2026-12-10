@@ -1,0 +1,408 @@
+{
+  "domainId": "5",
+  "number": "5.0",
+  "title": "Security Program Management and Oversight",
+  "weight": 14,
+  "objectives": [
+    {
+      "id": "5.1",
+      "title": "Explain the importance of governance, risk, and compliance artifacts.",
+      "notesFile": "content/domain-5/5.1.md",
+      "hasNotes": false,
+      "topics": [
+        {
+          "id": "5.1.1",
+          "label": "Guidelines",
+          "items": [
+            { "label": "Benchmarks" },
+            { "label": "Advisories" },
+            { "label": "Implementation guides" },
+            { "label": "Reference architecture" }
+          ]
+        },
+        {
+          "id": "5.1.2",
+          "label": "Standards",
+          "items": [
+            { "label": "Baselines" },
+            { "label": "Passwords" },
+            { "label": "Physical security" },
+            { "label": "Request for comments (RFC)" },
+            { "label": "Encryption" }
+          ]
+        },
+        {
+          "id": "5.1.3",
+          "label": "Procedures",
+          "items": [
+            { "label": "Standard operating procedure (SOP)" },
+            { "label": "Runbooks" }
+          ]
+        },
+        {
+          "id": "5.1.4",
+          "label": "Plans",
+          "items": [
+            { "label": "Business continuity" },
+            { "label": "Disaster recovery" }
+          ]
+        },
+        {
+          "id": "5.1.5",
+          "label": "Policies",
+          "items": [
+            { "label": "Bring your own device (BYOD)" },
+            { "label": "Acceptable use policy (AUP)" },
+            { "label": "Clean desk" },
+            { "label": "Information security" },
+            { "label": "Incident response" },
+            { "label": "Data classification and retention" },
+            { "label": "Access control" },
+            { "label": "Data disposal" },
+            { "label": "Vulnerability disclosure" },
+            { "label": "Privacy" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "5.2",
+      "title": "Explain the impact of risk management processes on the security of the organization.",
+      "notesFile": "content/domain-5/5.2.md",
+      "hasNotes": false,
+      "topics": [
+        {
+          "id": "5.2.1",
+          "label": "Risk identification",
+          "items": [
+            { "label": "Asset identification" },
+            { "label": "Stakeholder ownership" }
+          ]
+        },
+        {
+          "id": "5.2.2",
+          "label": "Risk assessment",
+          "items": [
+            { "label": "Scoring" },
+            { "label": "Categorization" }
+          ]
+        },
+        {
+          "id": "5.2.3",
+          "label": "Risk analysis",
+          "items": [
+            { "label": "Impact" },
+            { "label": "Likelihood/probability" },
+            { "label": "Owner" },
+            { "label": "Current mitigations" },
+            { "label": "Qualitative vs. quantitative" }
+          ]
+        },
+        {
+          "id": "5.2.4",
+          "label": "Risk register",
+          "items": [
+            { "label": "Communication" },
+            { "label": "Reviews" }
+          ]
+        },
+        {
+          "id": "5.2.5",
+          "label": "Risk treatment",
+          "items": [
+            { "label": "Transferring" },
+            { "label": "Accepting" },
+            { "label": "Avoiding" },
+            { "label": "Mitigating" }
+          ]
+        },
+        {
+          "id": "5.2.6",
+          "label": "Business-level considerations",
+          "items": [
+            { "label": "Business impact analysis" },
+            { "label": "Risk appetite" },
+            { "label": "Residual risk" },
+            { "label": "Stakeholder involvement" },
+            { "label": "Management oversight" },
+            { "label": "Regulatory" },
+            { "label": "Legal" },
+            { "label": "Single loss expectancy (SLE)" },
+            { "label": "Annualized loss expectancy (ALE)" },
+            { "label": "Annualized rate of occurrence (ARO)" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "5.3",
+      "title": "Explain the assessment and management processes associated with third-party risk.",
+      "notesFile": "content/domain-5/5.3.md",
+      "hasNotes": false,
+      "topics": [
+        {
+          "id": "5.3.1",
+          "label": "Vendor selection",
+          "items": [
+            { "label": "Request for proposal (RFP)" },
+            { "label": "Request for information (RFI)" },
+            { "label": "Request for quote (RFQ)" },
+            { "label": "Expression of interest (EOI)" },
+            { "label": "Due diligence" },
+            { "label": "Conflict of interest" }
+          ]
+        },
+        {
+          "id": "5.3.2",
+          "label": "Agreement types",
+          "items": [
+            { "label": "Service-level agreement (SLA)" },
+            { "label": "Service-level objective (SLO)" },
+            { "label": "Memorandum of understanding (MOU)" },
+            { "label": "Memorandum of agreement (MOA)" },
+            { "label": "Non-disclosure agreement (NDA)" },
+            { "label": "Master services agreement (MSA)" },
+            { "label": "Statement of work (SOW)" }
+          ]
+        },
+        {
+          "id": "5.3.3",
+          "label": "Vendor monitoring",
+          "items": [
+            { "label": "Right to audit" },
+            { "label": "Service-level monitoring" },
+            { "label": "Vendor registry" },
+            { "label": "Vendor assessment" },
+            { "label": "Compliance attestation" },
+            { "label": "Penetration testing" }
+          ]
+        },
+        {
+          "id": "5.3.4",
+          "label": "Limitations/constraints",
+          "items": [
+            { "label": "Staffing limitations" },
+            { "label": "Resource availability" },
+            { "label": "Environment" },
+            { "label": "Legal and regulatory factors" },
+            { "label": "Geography/jurisdiction" },
+            { "label": "Financial/return on investment (ROI)" },
+            { "label": "Vendor lock-in" },
+            { "label": "Assurance mechanisms" }
+          ]
+        },
+        {
+          "id": "5.3.5",
+          "label": "Rules of engagement"
+        }
+      ]
+    },
+    {
+      "id": "5.4",
+      "title": "Summarize elements of effective security compliance.",
+      "notesFile": "content/domain-5/5.4.md",
+      "hasNotes": false,
+      "topics": [
+        {
+          "id": "5.4.1",
+          "label": "Compliance training",
+          "items": [
+            { "label": "Data handling" },
+            { "label": "Anti-money laundering/counter-terrorism financing (AML/CTF)" },
+            { "label": "Anti-bribery" }
+          ]
+        },
+        {
+          "id": "5.4.2",
+          "label": "Compliance monitoring",
+          "items": [
+            { "label": "Attestations" },
+            { "label": "Acknowledgements" }
+          ]
+        },
+        {
+          "id": "5.4.3",
+          "label": "Consequences of non-compliance",
+          "items": [
+            { "label": "Reputational damage" },
+            { "label": "Financial" },
+            { "label": "Legal" },
+            { "label": "Contractual" },
+            { "label": "Sanctions" },
+            { "label": "Loss of license" }
+          ]
+        },
+        {
+          "id": "5.4.4",
+          "label": "Privacy",
+          "items": [
+            { "label": "Right to be forgotten" },
+            { "label": "Opt-in or opt-out" },
+            { "label": "Data correction" },
+            { "label": "Processing restrictions" },
+            { "label": "Processing prevention" },
+            { "label": "Controller vs. processor" },
+            { "label": "Ownership" }
+          ]
+        },
+        {
+          "id": "5.4.5",
+          "label": "Legal compliance",
+          "items": [
+            { "label": "Legal hold" },
+            { "label": "Legal orders" },
+            { "label": "Data retention requirements" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "5.5",
+      "title": "Explain concepts associated with audit and assessment activities.",
+      "notesFile": "content/domain-5/5.5.md",
+      "hasNotes": false,
+      "topics": [
+        {
+          "id": "5.5.1",
+          "label": "Data gathering",
+          "items": [
+            { "label": "Sampling" },
+            { "label": "Questionnaires/surveys" },
+            { "label": "Interviews" },
+            { "label": "Assertion" },
+            {
+              "label": "Reference sources",
+              "items": [
+                { "label": "MITRE ATT&CK" },
+                { "label": "Cyber Kill Chain" },
+                { "label": "Diamond Model of Intrusion Analysis" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "5.5.2",
+          "label": "Scoping",
+          "items": [
+            { "label": "Audit charter" },
+            { "label": "Frequency" }
+          ]
+        },
+        {
+          "id": "5.5.3",
+          "label": "Engagement types",
+          "items": [
+            { "label": "Gap analysis" },
+            {
+              "label": "Internal",
+              "items": [
+                { "label": "Compliance" },
+                { "label": "Audit committee" },
+                { "label": "Self-assessments" }
+              ]
+            },
+            {
+              "label": "External",
+              "items": [
+                { "label": "Examinations" },
+                { "label": "Assessments" },
+                { "label": "Regulatory" },
+                { "label": "Independent third-party audits" }
+              ]
+            },
+            { "label": "Benchmarking" }
+          ]
+        },
+        {
+          "id": "5.5.4",
+          "label": "Penetration testing",
+          "items": [
+            { "label": "Known environment" },
+            { "label": "Unknown environment" },
+            { "label": "Partially known environment" },
+            { "label": "Physical" },
+            { "label": "Offensive" },
+            { "label": "Defensive" },
+            { "label": "Integrated" },
+            {
+              "label": "Reconnaissance",
+              "items": [
+                { "label": "Passive" },
+                { "label": "Active" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "5.5.5",
+          "label": "Frameworks and standards",
+          "items": [
+            { "label": "Industry-based standards" },
+            { "label": "International standards" },
+            { "label": "Region-specific standards" }
+          ]
+        },
+        {
+          "id": "5.5.6",
+          "label": "Functional testing"
+        },
+        {
+          "id": "5.5.7",
+          "label": "Behavioral testing"
+        }
+      ]
+    },
+    {
+      "id": "5.6",
+      "title": "Given a scenario, apply security awareness concepts to improve organizational security.",
+      "notesFile": "content/domain-5/5.6.md",
+      "hasNotes": false,
+      "topics": [
+        {
+          "id": "5.6.1",
+          "label": "Types of training",
+          "items": [
+            { "label": "Initial/onboarding" },
+            { "label": "Ongoing" },
+            { "label": "Targeted" },
+            { "label": "Corrective" }
+          ]
+        },
+        {
+          "id": "5.6.2",
+          "label": "Delivery mechanisms",
+          "items": [
+            { "label": "Learning management system (LMS)" },
+            { "label": "Self-service portals" },
+            { "label": "One-to-one" },
+            { "label": "One-to-many" }
+          ]
+        },
+        {
+          "id": "5.6.3",
+          "label": "Reporting and monitoring of effectiveness",
+          "items": [
+            { "label": "Metrics" },
+            { "label": "Managerial reports" },
+            { "label": "Personnel behavior risk scoring" }
+          ]
+        },
+        {
+          "id": "5.6.4",
+          "label": "Common training topics",
+          "items": [
+            { "label": "Social engineering" },
+            { "label": "Emerging security topics" },
+            { "label": "Password and credential management" },
+            { "label": "Remote work/teleworking/hybrid" },
+            { "label": "BYOD" },
+            { "label": "Business email compromise (BEC)" },
+            { "label": "Removable media and cables" },
+            { "label": "Situational awareness" },
+            { "label": "Operational security" }
+          ]
+        }
+      ]
+    }
+  ]
+}

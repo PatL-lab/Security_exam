@@ -1,0 +1,620 @@
+{
+  "domainId": "4",
+  "number": "4.0",
+  "title": "Security Operations",
+  "weight": 27,
+  "objectives": [
+    {
+      "id": "4.1",
+      "title": "Given a scenario, apply mitigating controls, techniques, and solutions to secure the environment.",
+      "notesFile": "content/domain-4/4.1.md",
+      "hasNotes": false,
+      "topics": [
+        {
+          "id": "4.1.1",
+          "label": "Segmentation"
+        },
+        {
+          "id": "4.1.2",
+          "label": "Access controls"
+        },
+        {
+          "id": "4.1.3",
+          "label": "Hardening"
+        },
+        {
+          "id": "4.1.4",
+          "label": "Sandboxing"
+        },
+        {
+          "id": "4.1.5",
+          "label": "Deception and disruption technology",
+          "items": [
+            { "label": "Honeypot" },
+            { "label": "Honeynet" },
+            { "label": "Honeyfile" },
+            { "label": "Honeytoken" },
+            { "label": "Canary account" }
+          ]
+        },
+        {
+          "id": "4.1.6",
+          "label": "Monitoring/alerting"
+        },
+        {
+          "id": "4.1.7",
+          "label": "Mobile device management (MDM)"
+        },
+        {
+          "id": "4.1.8",
+          "label": "Application control",
+          "items": [
+            { "label": "Allow lists" },
+            { "label": "Block lists" }
+          ]
+        },
+        {
+          "id": "4.1.9",
+          "label": "Intrusion detection/prevention systems",
+          "items": [
+            { "label": "Network-based intrusion detection system (NIDS)/Network-based intrusion prevention system (NIPS)" },
+            { "label": "Host-based intrusion detection system (HIDS)/Host-based Intrusion prevention system (HIPS)" },
+            { "label": "Wireless intrusion prevention system (WIPS)" }
+          ]
+        },
+        {
+          "id": "4.1.10",
+          "label": "Firewalls",
+          "items": [
+            { "label": "Rate-limiting requests" },
+            { "label": "Web application firewall (WAF)" },
+            { "label": "Rule-based" },
+            { "label": "Unified threat management (UTM)" },
+            { "label": "Layer 4/Layer 7" }
+          ]
+        },
+        {
+          "id": "4.1.11",
+          "label": "Content filter",
+          "items": [
+            { "label": "Data loss prevention (DLP)" },
+            { "label": "Agent-based" },
+            { "label": "Centralized proxy" }
+          ]
+        },
+        {
+          "id": "4.1.12",
+          "label": "Endpoint security",
+          "items": [
+            { "label": "Endpoint detection and response (EDR)" },
+            { "label": "Extended detection and response (XDR)" },
+            { "label": "Antivirus" }
+          ]
+        },
+        {
+          "id": "4.1.13",
+          "label": "Network access control",
+          "items": [
+            { "label": "Captive portals" },
+            { "label": "802.1X" },
+            { "label": "Endpoint posture/compliance" }
+          ]
+        },
+        {
+          "id": "4.1.14",
+          "label": "Repositories",
+          "items": [
+            { "label": "Secrets scanning" }
+          ]
+        },
+        {
+          "id": "4.1.15",
+          "label": "Application security",
+          "items": [
+            { "label": "Input validation" },
+            { "label": "Secure cookies" },
+            { "label": "Static code analysis" },
+            { "label": "Code signing" }
+          ]
+        },
+        {
+          "id": "4.1.16",
+          "label": "Email security",
+          "items": [
+            { "label": "Domain-based Message Authentication, Reporting, and Conformance (DMARC)" },
+            { "label": "Sender Policy Framework (SPF)" },
+            { "label": "DomainKeys Identified Mail (DKIM)" },
+            { "label": "Brand Indicators for Message Identification (BIMI)" }
+          ]
+        },
+        {
+          "id": "4.1.17",
+          "label": "Operating systems security",
+          "items": [
+            { "label": "Group Policy" },
+            { "label": "Security-enhanced Linux (SELinux)" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4.2",
+      "title": "Explain the security implications of proper hardware, software, and data asset management.",
+      "notesFile": "content/domain-4/4.2.md",
+      "hasNotes": false,
+      "topics": [
+        {
+          "id": "4.2.1",
+          "label": "Asset management life cycle"
+        },
+        {
+          "id": "4.2.2",
+          "label": "Planning/scoping"
+        },
+        {
+          "id": "4.2.3",
+          "label": "Acquisition/procurement process"
+        },
+        {
+          "id": "4.2.4",
+          "label": "Assignment/accounting"
+        },
+        {
+          "id": "4.2.5",
+          "label": "Monitoring/asset tracking"
+        },
+        {
+          "id": "4.2.6",
+          "label": "Disposal/decommissioning"
+        }
+      ]
+    },
+    {
+      "id": "4.3",
+      "title": "Given a scenario, perform tasks associated with vulnerability management.",
+      "notesFile": "content/domain-4/4.3.md",
+      "hasNotes": false,
+      "topics": [
+        {
+          "id": "4.3.1",
+          "label": "Identification methods",
+          "items": [
+            { "label": "Scanning" },
+            { "label": "Internet Protocol Address Management (IPAM)" },
+            { "label": "Cloud security posture management (CSPM)" },
+            { "label": "Source code review" }
+          ]
+        },
+        {
+          "id": "4.3.2",
+          "label": "Prioritization",
+          "items": [
+            { "label": "Severity assessment" },
+            { "label": "Penetration test report review" }
+          ]
+        },
+        {
+          "id": "4.3.3",
+          "label": "Remediation"
+        },
+        {
+          "id": "4.3.4",
+          "label": "Verification"
+        },
+        {
+          "id": "4.3.5",
+          "label": "Reporting",
+          "items": [
+            { "label": "Internal" },
+            {
+              "label": "External",
+              "items": [
+                { "label": "Bounty program" },
+                { "label": "Responsible disclosure policies" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4.4",
+      "title": "Explain security alerting and monitoring concepts and tools.",
+      "notesFile": "content/domain-4/4.4.md",
+      "hasNotes": false,
+      "topics": [
+        {
+          "id": "4.4.1",
+          "label": "Monitoring computing resources",
+          "items": [
+            { "label": "Systems" },
+            { "label": "Application" },
+            { "label": "Infrastructure" }
+          ]
+        },
+        {
+          "id": "4.4.2",
+          "label": "Activities",
+          "items": [
+            { "label": "Log aggregation" },
+            { "label": "Alerting" },
+            { "label": "Scanning" },
+            { "label": "Archiving" },
+            { "label": "Reporting" },
+            { "label": "Alert tuning" }
+          ]
+        },
+        {
+          "id": "4.4.3",
+          "label": "Tools",
+          "items": [
+            { "label": "Benchmarks" },
+            { "label": "Agents/agentless" },
+            { "label": "Security information and event management (SIEM)" },
+            { "label": "Antivirus" },
+            { "label": "DLP" },
+            { "label": "Vulnerability scanners" },
+            { "label": "Orchestration" },
+            { "label": "Packet analyzer" }
+          ]
+        },
+        {
+          "id": "4.4.4",
+          "label": "Protocols",
+          "items": [
+            { "label": "NetFlow" },
+            { "label": "Simple Network Management Protocol (SNMP)" },
+            { "label": "syslog" },
+            { "label": "Security Content Automation Protocol (SCAP)" }
+          ]
+        },
+        {
+          "id": "4.4.5",
+          "label": "Automated alerts"
+        },
+        {
+          "id": "4.4.6",
+          "label": "Port mirroring"
+        },
+        {
+          "id": "4.4.7",
+          "label": "Dashboards"
+        },
+        {
+          "id": "4.4.8",
+          "label": "Network management systems"
+        }
+      ]
+    },
+    {
+      "id": "4.5",
+      "title": "Given a scenario, apply concepts related to identity and access management.",
+      "notesFile": "content/domain-4/4.5.md",
+      "hasNotes": false,
+      "topics": [
+        {
+          "id": "4.5.1",
+          "label": "Provisioning/deprovisioning user accounts"
+        },
+        {
+          "id": "4.5.2",
+          "label": "Permissions assignments and implications"
+        },
+        {
+          "id": "4.5.3",
+          "label": "Identity proofing"
+        },
+        {
+          "id": "4.5.4",
+          "label": "Federation"
+        },
+        {
+          "id": "4.5.5",
+          "label": "Single sign-on (SSO)",
+          "items": [
+            { "label": "Security Assertions Markup Language (SAML)" },
+            { "label": "Lightweight Directory Access Protocol (LDAP)" },
+            { "label": "Open authorization (OAuth)" }
+          ]
+        },
+        {
+          "id": "4.5.6",
+          "label": "Account types",
+          "items": [
+            { "label": "User" },
+            {
+              "label": "Privileged",
+              "items": [
+                { "label": "Global" },
+                { "label": "Local" }
+              ]
+            },
+            { "label": "Service" },
+            { "label": "Third-party" },
+            { "label": "Emergency access" }
+          ]
+        },
+        {
+          "id": "4.5.7",
+          "label": "MFA",
+          "items": [
+            { "label": "Hard token" },
+            { "label": "Soft token" },
+            { "label": "Biometrics" },
+            { "label": "One-time password (OTP)" },
+            { "label": "Backup code" }
+          ]
+        },
+        {
+          "id": "4.5.8",
+          "label": "Access control models",
+          "items": [
+            { "label": "Rule-based" },
+            { "label": "Role-based" },
+            { "label": "Time-based" },
+            { "label": "Mandatory" },
+            { "label": "Discretionary" },
+            { "label": "Just-in-time" }
+          ]
+        },
+        {
+          "id": "4.5.9",
+          "label": "Access management",
+          "items": [
+            { "label": "Authentication" },
+            {
+              "label": "Policies",
+              "items": [
+                { "label": "Logical/technical" },
+                { "label": "Administrative/business" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "4.5.10",
+          "label": "Access review"
+        },
+        {
+          "id": "4.5.11",
+          "label": "Password concepts",
+          "items": [
+            { "label": "Passkey" },
+            { "label": "Password managers" },
+            { "label": "Passwordless" },
+            {
+              "label": "Password best practices",
+              "items": [
+                { "label": "Length" },
+                { "label": "Complexity" },
+                { "label": "Reuse" },
+                { "label": "Expiration" },
+                { "label": "Age" },
+                { "label": "Compromised credential monitoring" },
+                { "label": "Account auditing" },
+                { "label": "Policy report" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4.6",
+      "title": "Given a scenario, apply automation and orchestration solutions to secure operations.",
+      "notesFile": "content/domain-4/4.6.md",
+      "hasNotes": false,
+      "topics": [
+        {
+          "id": "4.6.1",
+          "label": "Use cases of automation and scripting",
+          "items": [
+            { "label": "User provisioning" },
+            { "label": "Resource provisioning" },
+            { "label": "Desired state management" },
+            { "label": "Anomaly detection" },
+            { "label": "Ticket management" }
+          ]
+        },
+        {
+          "id": "4.6.2",
+          "label": "Considerations",
+          "items": [
+            { "label": "Guardrails" },
+            { "label": "Automation logic" },
+            { "label": "Process engineering" },
+            { "label": "Complexity" },
+            { "label": "Financial" },
+            { "label": "Process risks" },
+            { "label": "Deployment" }
+          ]
+        },
+        {
+          "id": "4.6.3",
+          "label": "AI",
+          "items": [
+            {
+              "label": "Capabilities",
+              "items": [
+                { "label": "Agentic" },
+                { "label": "Chatbot" },
+                { "label": "Predictive analysis" },
+                { "label": "AI-augmented baselines" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "4.6.4",
+          "label": "Intended outcomes",
+          "items": [
+            { "label": "Efficiency/time saving" },
+            { "label": "Enforcing baselines" },
+            { "label": "Continuous improvements" },
+            { "label": "Productivity improvements" },
+            { "label": "Reduced downtime" },
+            { "label": "Increased proactivity" }
+          ]
+        },
+        {
+          "id": "4.6.5",
+          "label": "SecOps",
+          "items": [
+            { "label": "Continuous integration and continuous deployment (CI/CD)" }
+          ]
+        },
+        {
+          "id": "4.6.6",
+          "label": "Workflows",
+          "items": [
+            { "label": "Automation" },
+            { "label": "Integrations" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4.7",
+      "title": "Summarize concepts associated with incident response activities.",
+      "notesFile": "content/domain-4/4.7.md",
+      "hasNotes": false,
+      "topics": [
+        {
+          "id": "4.7.1",
+          "label": "Preparation",
+          "items": [
+            { "label": "Training" },
+            { "label": "Testing" },
+            { "label": "Tabletop exercises" },
+            { "label": "Playbooks" },
+            { "label": "Simulation" },
+            { "label": "Roles" }
+          ]
+        },
+        {
+          "id": "4.7.2",
+          "label": "Identification",
+          "items": [
+            { "label": "Detection" },
+            { "label": "Internal advisory" },
+            { "label": "External advisory" },
+            { "label": "Threat hunting" }
+          ]
+        },
+        {
+          "id": "4.7.3",
+          "label": "Investigation",
+          "items": [
+            { "label": "Digital forensics" },
+            { "label": "Chain of custody" },
+            { "label": "E-discovery" },
+            { "label": "Preservation" }
+          ]
+        },
+        {
+          "id": "4.7.4",
+          "label": "Containment",
+          "items": [
+            { "label": "Quarantine/isolation" }
+          ]
+        },
+        {
+          "id": "4.7.5",
+          "label": "Negotiation"
+        },
+        {
+          "id": "4.7.6",
+          "label": "Eradication/recovery"
+        },
+        {
+          "id": "4.7.7",
+          "label": "Notification/external reporting",
+          "items": [
+            { "label": "Stakeholders" },
+            { "label": "Customers" },
+            { "label": "Law enforcement" },
+            { "label": "Mandatory" }
+          ]
+        },
+        {
+          "id": "4.7.8",
+          "label": "Post-incident",
+          "items": [
+            { "label": "Lessons learned" },
+            { "label": "Root cause analysis" },
+            { "label": "Post-incident reporting (PIR)" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4.8",
+      "title": "Given a scenario, use data, artifacts and sources to support a security investigation.",
+      "notesFile": "content/domain-4/4.8.md",
+      "hasNotes": false,
+      "topics": [
+        {
+          "id": "4.8.1",
+          "label": "Log and trace data types",
+          "items": [
+            {
+              "label": "Access and accounting",
+              "items": [
+                { "label": "Logical" },
+                { "label": "Physical" }
+              ]
+            },
+            { "label": "Device" },
+            { "label": "Server" },
+            { "label": "Application" },
+            { "label": "Authentication" },
+            { "label": "Communication" },
+            { "label": "Audit" },
+            { "label": "Endpoint" },
+            { "label": "Network" },
+            { "label": "Metadata" }
+          ]
+        },
+        {
+          "id": "4.8.2",
+          "label": "Data sources",
+          "items": [
+            { "label": "Vulnerability scans" },
+            { "label": "Automated reports" },
+            { "label": "NetFlow/Internet Protocol Flow Information Export (IPFIX)" },
+            { "label": "Surveillance footage" },
+            { "label": "Security tools" },
+            { "label": "Dashboards" },
+            { "label": "Packet captures" }
+          ]
+        },
+        {
+          "id": "4.8.3",
+          "label": "File/log integrity"
+        },
+        {
+          "id": "4.8.4",
+          "label": "System image",
+          "items": [
+            { "label": "Memory dump" },
+            { "label": "Bit-level copy" },
+            { "label": "Snapshot" }
+          ]
+        },
+        {
+          "id": "4.8.5",
+          "label": "Stakeholders",
+          "items": [
+            { "label": "Human Resources (HR)" },
+            { "label": "Accounts" },
+            { "label": "Legal" }
+          ]
+        },
+        {
+          "id": "4.8.6",
+          "label": "Log-parsing techniques"
+        }
+      ]
+    }
+  ]
+}

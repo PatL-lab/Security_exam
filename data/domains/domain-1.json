@@ -1,0 +1,177 @@
+{
+  "domainId": "1",
+  "number": "1.0",
+  "title": "General Security Concepts",
+  "weight": 16,
+  "objectives": [
+    {
+      "id": "1.1",
+      "title": "Explain security concepts and controls.",
+      "notesFile": "content/domain-1/1.1.md",
+      "hasNotes": false,
+      "topics": [
+        {
+          "id": "1.1.1",
+          "label": "Defense in depth",
+          "items": [
+            { "label": "Confidentiality, integrity, and availability (CIA)" },
+            { "label": "Authentication, authorization, accounting (AAA)" },
+            { "label": "Non-repudiation" },
+            { "label": "Zero Trust principles" },
+            { "label": "Least privilege" }
+          ]
+        },
+        {
+          "id": "1.1.2",
+          "label": "Control categories",
+          "items": [
+            { "label": "Technical/logical" },
+            { "label": "Managerial/administrative" },
+            { "label": "Physical/environmental" },
+            { "label": "Operational" }
+          ]
+        },
+        {
+          "id": "1.1.3",
+          "label": "Control types",
+          "items": [
+            { "label": "Preventive" },
+            { "label": "Deterring" },
+            { "label": "Corrective" },
+            { "label": "Detective" },
+            { "label": "Compensating" },
+            { "label": "Directive" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1.2",
+      "title": "Given a scenario, demonstrate the impact of change management processes on security.",
+      "notesFile": "content/domain-1/1.2.md",
+      "hasNotes": false,
+      "topics": [
+        {
+          "id": "1.2.1",
+          "label": "Business processes impacting security operations",
+          "items": [
+            {
+              "label": "Change advisory board (CAB)",
+              "items": [
+                { "label": "Approval process" }
+              ]
+            },
+            { "label": "Ownership" },
+            { "label": "Stakeholders" },
+            { "label": "Impact analysis" },
+            { "label": "Test results" },
+            { "label": "Backout planning" },
+            { "label": "Fail forward" },
+            { "label": "Maintenance window" },
+            { "label": "Standard operating procedures (SOPs)" }
+          ]
+        },
+        {
+          "id": "1.2.2",
+          "label": "Technical implications",
+          "items": [
+            { "label": "Allow lists/deny lists" },
+            { "label": "Restricted activities" },
+            { "label": "Downtime" },
+            { "label": "Service restart" },
+            { "label": "Application restart" },
+            { "label": "Legacy applications" },
+            { "label": "Dependencies" }
+          ]
+        },
+        {
+          "id": "1.2.3",
+          "label": "Documentation",
+          "items": [
+            { "label": "Updating diagrams" },
+            { "label": "Updating policies/procedures" }
+          ]
+        },
+        {
+          "id": "1.2.4",
+          "label": "Version control"
+        }
+      ]
+    },
+    {
+      "id": "1.3",
+      "title": "Explain the importance of using appropriate cryptographic solutions.",
+      "notesFile": "content/domain-1/1.3.md",
+      "hasNotes": false,
+      "topics": [
+        {
+          "id": "1.3.1",
+          "label": "Public key infrastructure (PKI)",
+          "items": [
+            { "label": "Public key" },
+            { "label": "Private key" },
+            { "label": "Key escrow" }
+          ]
+        },
+        {
+          "id": "1.3.2",
+          "label": "Certificates",
+          "items": [
+            { "label": "Certificate authorities" },
+            { "label": "Certificate revocation lists (CRLs)" },
+            { "label": "Online Certificate Status Protocol (OCSP)" },
+            { "label": "Self-signed" },
+            { "label": "Third-party" },
+            { "label": "Root of trust" },
+            { "label": "Certificate signing request (CSR) generation" },
+            { "label": "Wildcard" }
+          ]
+        },
+        {
+          "id": "1.3.3",
+          "label": "Encryption",
+          "items": [
+            { "label": "Protocols" },
+            { "label": "Symmetric" },
+            { "label": "Asymmetric" },
+            {
+              "label": "Level",
+              "items": [
+                { "label": "Full disk" },
+                { "label": "Partition" },
+                { "label": "File" },
+                { "label": "Volume" },
+                { "label": "Database" },
+                { "label": "Record" }
+              ]
+            },
+            { "label": "Transport/communication" },
+            { "label": "Key exchange" },
+            { "label": "Algorithms" },
+            { "label": "Key length" }
+          ]
+        },
+        {
+          "id": "1.3.4",
+          "label": "Digital signatures"
+        },
+        {
+          "id": "1.3.5",
+          "label": "Salting"
+        },
+        {
+          "id": "1.3.6",
+          "label": "Tools"
+        },
+        {
+          "id": "1.3.7",
+          "label": "Obfuscation"
+        },
+        {
+          "id": "1.3.8",
+          "label": "Hashing algorithms"
+        }
+      ]
+    }
+  ]
+}

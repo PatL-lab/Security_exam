@@ -1,0 +1,329 @@
+{
+  "domainId": "3",
+  "number": "3.0",
+  "title": "Security Architecture",
+  "weight": 19,
+  "objectives": [
+    {
+      "id": "3.1",
+      "title": "Compare and contrast security implications of different architecture models.",
+      "notesFile": "content/domain-3/3.1.md",
+      "hasNotes": false,
+      "topics": [
+        {
+          "id": "3.1.1",
+          "label": "Architecture and infrastructure concepts",
+          "items": [
+            {
+              "label": "Cloud",
+              "items": [
+                { "label": "Serverless" },
+                { "label": "Multicloud" },
+                {
+                  "label": "Deployment models",
+                  "items": [
+                    { "label": "Hybrid" },
+                    { "label": "Private" },
+                    { "label": "Public" },
+                    { "label": "Community" }
+                  ]
+                },
+                { "label": "Infrastructure as Code (IaC)" }
+              ]
+            },
+            { "label": "OT" },
+            { "label": "On-premises infrastructure" },
+            { "label": "Air-gapped network" },
+            { "label": "Microservices" },
+            { "label": "Logical segmentation" },
+            { "label": "Physical segmentation" }
+          ]
+        },
+        {
+          "id": "3.1.2",
+          "label": "Technical considerations",
+          "items": [
+            { "label": "Availability" },
+            { "label": "Resilience" },
+            { "label": "Proprietary vs. open source" },
+            { "label": "Usability" },
+            { "label": "Responsibility" },
+            { "label": "Compute" },
+            { "label": "Power requirements" },
+            { "label": "Ease of recovery" }
+          ]
+        },
+        {
+          "id": "3.1.3",
+          "label": "Business considerations",
+          "items": [
+            { "label": "Data sovereignty" },
+            { "label": "Data classification" },
+            { "label": "Cost" },
+            { "label": "Ownership" },
+            { "label": "Environmental requirements" },
+            { "label": "Scalability" },
+            { "label": "Risk" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3.2",
+      "title": "Given a scenario, manage the security architecture to best protect the infrastructure.",
+      "notesFile": "content/domain-3/3.2.md",
+      "hasNotes": false,
+      "topics": [
+        {
+          "id": "3.2.1",
+          "label": "Infrastructure considerations",
+          "items": [
+            { "label": "Device placement" },
+            { "label": "Security zones" },
+            { "label": "Attack surface" },
+            { "label": "Diversity" }
+          ]
+        },
+        {
+          "id": "3.2.2",
+          "label": "Zero Trust architecture",
+          "items": [
+            { "label": "User authentication" },
+            {
+              "label": "Device management",
+              "items": [
+                { "label": "Health" },
+                { "label": "Inventory" }
+              ]
+            },
+            { "label": "Application access control" }
+          ]
+        },
+        {
+          "id": "3.2.3",
+          "label": "Secure communication/access",
+          "items": [
+            { "label": "Virtual private network (VPN)" },
+            { "label": "Remote access" },
+            { "label": "Tunneling" },
+            { "label": "User management" },
+            {
+              "label": "User access",
+              "items": [
+                { "label": "Least privilege" }
+              ]
+            },
+            { "label": "End-to-end encrypted messaging" },
+            { "label": "Out-of-band management" },
+            { "label": "File transfer" },
+            { "label": "Security Service Edge (SSE)" }
+          ]
+        },
+        {
+          "id": "3.2.4",
+          "label": "Identity management",
+          "items": [
+            { "label": "Group Managed Service Accounts (gMSAs)" },
+            { "label": "Least privilege access accounts" },
+            { "label": "Privilege creep" }
+          ]
+        },
+        {
+          "id": "3.2.5",
+          "label": "Failure modes"
+        }
+      ]
+    },
+    {
+      "id": "3.3",
+      "title": "Summarize concepts and strategies used to protect data.",
+      "notesFile": "content/domain-3/3.3.md",
+      "hasNotes": false,
+      "topics": [
+        {
+          "id": "3.3.1",
+          "label": "Data types",
+          "items": [
+            { "label": "Structured" },
+            { "label": "Unstructured" }
+          ]
+        },
+        {
+          "id": "3.3.2",
+          "label": "Data states",
+          "items": [
+            { "label": "Data at rest" },
+            { "label": "Data in use" },
+            { "label": "Data in transit" }
+          ]
+        },
+        {
+          "id": "3.3.3",
+          "label": "Data classifications",
+          "items": [
+            { "label": "Sensitive" },
+            { "label": "Secret" },
+            { "label": "Critical" },
+            { "label": "Confidential" },
+            { "label": "Public" },
+            { "label": "Top secret" },
+            { "label": "Restricted" }
+          ]
+        },
+        {
+          "id": "3.3.4",
+          "label": "Methods used to secure data",
+          "items": [
+            { "label": "Masking" },
+            { "label": "Hashing" },
+            { "label": "Filtering" },
+            { "label": "Tokenization" },
+            { "label": "Encryption" },
+            { "label": "Data transpose" },
+            { "label": "Deidentification" },
+            { "label": "Obfuscation" }
+          ]
+        },
+        {
+          "id": "3.3.5",
+          "label": "Data protection roles",
+          "items": [
+            { "label": "Data owner" },
+            { "label": "Data custodian" },
+            { "label": "Data steward" },
+            { "label": "Data operator" },
+            { "label": "Data controller" },
+            { "label": "Data subprocessor" }
+          ]
+        },
+        {
+          "id": "3.3.6",
+          "label": "Data handling",
+          "items": [
+            { "label": "Endpoints" },
+            { "label": "Marking and labeling" },
+            { "label": "Geofencing" },
+            { "label": "Data location" },
+            { "label": "Data placement" }
+          ]
+        },
+        {
+          "id": "3.3.7",
+          "label": "Data management life cycle",
+          "items": [
+            { "label": "Creation" },
+            { "label": "Management" },
+            { "label": "Distribution" },
+            { "label": "Retention" },
+            { "label": "Disposal" }
+          ]
+        },
+        {
+          "id": "3.3.8",
+          "label": "Data compliance",
+          "items": [
+            { "label": "Standards" },
+            { "label": "Health data" },
+            { "label": "Personal information" },
+            { "label": "Financial" },
+            { "label": "Child/minor data" },
+            { "label": "Intellectual property" },
+            { "label": "Legal data" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3.4",
+      "title": "Explain the importance of resilience and recovery in security architecture.",
+      "notesFile": "content/domain-3/3.4.md",
+      "hasNotes": false,
+      "topics": [
+        {
+          "id": "3.4.1",
+          "label": "Site considerations",
+          "items": [
+            { "label": "Hot" },
+            { "label": "Cold" },
+            { "label": "Warm" },
+            { "label": "Environmental" }
+          ]
+        },
+        {
+          "id": "3.4.2",
+          "label": "Platform diversity",
+          "items": [
+            { "label": "Vendor platform" },
+            { "label": "Hardware" },
+            { "label": "Virtualization" }
+          ]
+        },
+        {
+          "id": "3.4.3",
+          "label": "Redundancy strategies and solutions",
+          "items": [
+            { "label": "Load balancing" },
+            { "label": "Clustering" },
+            { "label": "Autoscaling" },
+            { "label": "High availability" },
+            { "label": "Multicloud systems" },
+            {
+              "label": "Power",
+              "items": [
+                { "label": "Uninterruptible power supply (UPS)" },
+                { "label": "Redundant power supply (RPS)" },
+                { "label": "Power generator" },
+                { "label": "Surge protector" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "3.4.4",
+          "label": "Storage"
+        },
+        {
+          "id": "3.4.5",
+          "label": "Backups",
+          "items": [
+            { "label": "Retention" },
+            { "label": "Immutability" },
+            { "label": "Scope" },
+            { "label": "Restoration testing" }
+          ]
+        },
+        {
+          "id": "3.4.6",
+          "label": "Testing",
+          "items": [
+            { "label": "Failover" },
+            { "label": "Simulation" },
+            { "label": "Parallel processing" }
+          ]
+        },
+        {
+          "id": "3.4.7",
+          "label": "Disaster recovery"
+        },
+        {
+          "id": "3.4.8",
+          "label": "Business continuity"
+        },
+        {
+          "id": "3.4.9",
+          "label": "Capacity planning"
+        },
+        {
+          "id": "3.4.10",
+          "label": "Recovery metrics",
+          "items": [
+            { "label": "Recovery time objective (RTO)" },
+            { "label": "Recovery point objective (RPO)" },
+            { "label": "Mean time to repair (MTTR)" },
+            { "label": "Mean time between failures (MTBF)" }
+          ]
+        }
+      ]
+    }
+  ]
+}

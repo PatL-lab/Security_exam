@@ -1,0 +1,71 @@
+{
+  "examCode": "SY0-801",
+  "version": "V8",
+  "title": "CompTIA Security+",
+  "objectivesDocVersion": "2.0",
+  "launchDate": "2026-11-17",
+  "details": {
+    "maxQuestions": "Max 90",
+    "questionTypes": "Multiple-choice & performance-based (PBQ)",
+    "duration": "90 minutes",
+    "passingScore": "750 (100–900 scale)",
+    "recommendedExperience": "Security administrator with 2 years of hands-on experience"
+  },
+  "domains": [
+    {
+      "id": "1",
+      "number": "1.0",
+      "title": "General Security Concepts",
+      "weight": 16,
+      "objectiveCount": 3,
+      "slug": "1-general-security-concepts",
+      "pageUrl": "sections/1-general-security-concepts.html",
+      "dataFile": "data/domains/domain-1.json",
+      "summary": "Core security principles, defense in depth, control categories and types, change management, and cryptographic solutions."
+    },
+    {
+      "id": "2",
+      "number": "2.0",
+      "title": "Threats, Vulnerabilities, and Attacks",
+      "weight": 24,
+      "objectiveCount": 6,
+      "slug": "2-threats-vulnerabilities-attacks",
+      "pageUrl": "sections/2-threats-vulnerabilities-attacks.html",
+      "dataFile": "data/domains/domain-2.json",
+      "summary": "Threat actors, motivations, vectors, attack surfaces, indicators of malicious activity, and AI-specific security risks."
+    },
+    {
+      "id": "3",
+      "number": "3.0",
+      "title": "Security Architecture",
+      "weight": 19,
+      "objectiveCount": 4,
+      "slug": "3-security-architecture",
+      "pageUrl": "sections/3-security-architecture.html",
+      "dataFile": "data/domains/domain-3.json",
+      "summary": "Cloud, on-premises, and OT architecture models, Zero Trust infrastructure protection, data security, and resilience."
+    },
+    {
+      "id": "4",
+      "number": "4.0",
+      "title": "Security Operations",
+      "weight": 27,
+      "objectiveCount": 8,
+      "slug": "4-security-operations",
+      "pageUrl": "sections/4-security-operations.html",
+      "dataFile": "data/domains/domain-4.json",
+      "summary": "Mitigating controls, asset & vulnerability management, SIEM monitoring, IAM, SecOps automation, and incident response."
+    },
+    {
+      "id": "5",
+      "number": "5.0",
+      "title": "Security Program Management and Oversight",
+      "weight": 14,
+      "objectiveCount": 6,
+      "slug": "5-security-program-management",
+      "pageUrl": "sections/5-security-program-management.html",
+      "dataFile": "data/domains/domain-5.json",
+      "summary": "GRC artifacts, risk management, third-party vendor oversight, compliance, audits, and security awareness."
+    }
+  ]
+}
