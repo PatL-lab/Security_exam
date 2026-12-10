@@ -211,7 +211,7 @@ function appendHighlightedText(element, text, query) {
   const str = String(text ?? '');
   const trimmed = query.trim();
   if (!trimmed) {
-    element.textContent = str;
+    element.appendChild(document.createTextNode(str));
     return;
   }
 
