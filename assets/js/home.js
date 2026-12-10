@@ -65,7 +65,7 @@ function showProtocolNotice(message) {
   main.prepend(banner);
 }
 
-function normalizeDomainMeta(examData, domainDataList) {
+function normalizeDomainMeta(examData, domainDataList, studyDataList = []) {
   const rawDomains = Array.isArray(examData?.domains) ? examData.domains : [];
   return FALLBACK_DOMAINS.map((fallback, index) => {
     const fromExam =
@@ -73,6 +73,7 @@ function normalizeDomainMeta(examData, domainDataList) {
       rawDomains[index] ||
       {};
     const fromFile = domainDataList[index] || {};
+    const studyData = studyDataList[index] || null;
     const rawWeight =
       fromExam.weight ??
       fromExam.weightPercent ??
@@ -92,7 +93,8 @@ function normalizeDomainMeta(examData, domainDataList) {
       weight,
       href,
       summary: fromExam.summary || fromExam.description || fromFile.description || fromFile.summary || '',
-      data: fromFile
+      data: fromFile,
+      studyData
     };
   });
 }
@@ -123,6 +125,16 @@ function countDomainVideos(domainData) {
   const objectives = Array.isArray(domainData?.objectives) ? domainData.objectives : [];
   return objectives.reduce(
     (sum, obj) => sum + (Array.isArray(obj.videos) ? obj.videos.length : 0),
+    0
+  );
+}
+
+function countDomainFlashcards(studyData) {
+  const objectives = studyData?.objectives;
+  if (!objectives || typeof objectives !== 'object') return 0;
+  return Object.values(objectives).reduce(
+    (sum, card) =>
+      sum + (Array.isArray(card?.flashcards) ? card.flashcards.length : 0),
     0
   );
 }
@@ -197,6 +209,7 @@ function updateProgressUI(domains) {
 
   for (const domain of domains) {
     const stats = getDomainStats(domain.data, progress);
+    const cardCount = countDomainFlashcards(domain.studyData);
     const videoCount = countDomainVideos(domain.data);
     totalCompletedObjectives += stats.completedObjectives;
     totalObjectives += stats.totalObjectives;
@@ -207,11 +220,15 @@ function updateProgressUI(domains) {
     if (card) {
       const progressText = card.querySelector('.domain-card-progress-text');
       if (progressText) {
-        const baseText = `${stats.completedObjectives} / ${stats.totalObjectives} objectives`;
+        const parts = [`${stats.completedObjectives} / ${stats.totalObjectives} objectives`];
+        if (cardCount > 0) {
+          parts.push(`${cardCount} ${cardCount === 1 ? 'card' : 'cards'}`);
+        }
+        if (videoCount > 0) {
+          parts.push(`${videoCount} ${videoCount === 1 ? 'video' : 'videos'}`);
+        }
         progressText.textContent =
-          videoCount > 0
-            ? `${baseText} · ${videoCount} ${videoCount === 1 ? 'video' : 'videos'}`
-            : `${baseText} studied`;
+          parts.length > 1 ? parts.join(' · ') : `${parts[0]} studied`;
       }
       const summaryEl = card.querySelector('.domain-card-summary');
       if (summaryEl && domain.summary) {
@@ -254,20 +271,51 @@ async function fetchJson(path) {
   return response.json();
 }
 
+async function fetchOptionalJson(path) {
+  try {
+    const response = await fetch(path);
+    if (!response.ok) return null;
+    return await response.json();
+  } catch {
+    return null;
+  }
+}
+
 async function initHomePage() {
   initThemeToggle('theme-toggle');
 
   try {
-    const [examData, ...domainFiles] = await Promise.all([
+    const [
+      examData,
+      d1,
+      d2,
+      d3,
+      d4,
+      d5,
+      s1,
+      s2,
+      s3,
+      s4,
+      s5
+    ] = await Promise.all([
       fetchJson('data/exam.json'),
       fetchJson('data/domains/domain-1.json'),
       fetchJson('data/domains/domain-2.json'),
       fetchJson('data/domains/domain-3.json'),
       fetchJson('data/domains/domain-4.json'),
-      fetchJson('data/domains/domain-5.json')
+      fetchJson('data/domains/domain-5.json'),
+      fetchOptionalJson('data/study/domain-1-cards.json'),
+      fetchOptionalJson('data/study/domain-2-cards.json'),
+      fetchOptionalJson('data/study/domain-3-cards.json'),
+      fetchOptionalJson('data/study/domain-4-cards.json'),
+      fetchOptionalJson('data/study/domain-5-cards.json')
     ]);
 
-    const domains = normalizeDomainMeta(examData, domainFiles);
+    const domains = normalizeDomainMeta(
+      examData,
+      [d1, d2, d3, d4, d5],
+      [s1, s2, s3, s4, s5]
+    );
     renderWeightBar(domains);
     hydrateVideoCourse(examData);
     updateProgressUI(domains);

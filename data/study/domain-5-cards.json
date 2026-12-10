@@ -1,0 +1,419 @@
+{
+  "domainId": "5",
+  "objectives": {
+    "5.1": {
+      "summary": "Covers how governance, risk, and compliance (GRC) artifacts establish organizational security direction through hierarchical policies, standards, procedures, guidelines, and operational plans.",
+      "keyTakeaways": [
+        "Policies sit at the top as high-level, mandatory management directives covering BYOD, AUP, clean desk, access control, incident response, vulnerability disclosure, data classification/retention/disposal, and privacy.",
+        "Standards translate policies into mandatory, measurable technical requirements—such as encryption algorithms, password complexity, physical security specs, baselines, and RFC-aligned protocol choices.",
+        "Procedures (SOPs and runbooks) provide mandatory, step-by-step instructions so technicians execute tasks consistently and auditably.",
+        "Guidelines (benchmarks, advisories, implementation guides, reference architectures) offer recommended best practices that provide flexibility where strict standards are silent.",
+        "Strategic plans (BCP and DRP) coordinate long-term continuity and technical recovery actions across teams before, during, and after disruptions."
+      ],
+      "examTip": "Policy vs. standard vs. procedure vs. guideline: Policies state what is required at a high level (mandatory), standards specify exact metrics/controls (mandatory, e.g., AES-256), procedures give step-by-step instructions (mandatory), and guidelines are recommended best practices (optional/advisory). If an exam question mentions a 'recommended benchmark' or 'suggested configuration,' pick guideline; if it specifies a required minimum configuration across servers, pick standard/baseline.",
+      "acronyms": [
+        {
+          "term": "GRC",
+          "expansion": "Governance, Risk, and Compliance",
+          "note": "Integrated framework aligning IT security governance, enterprise risk management, and regulatory compliance."
+        },
+        {
+          "term": "RFC",
+          "expansion": "Request for Comments",
+          "note": "Published technical specifications and internet standards (often from the IETF) referenced by organizational security standards."
+        },
+        {
+          "term": "SOP",
+          "expansion": "Standard Operating Procedure",
+          "note": "Detailed, step-by-step documented instructions ensuring repeatable and compliant execution of operational tasks."
+        },
+        {
+          "term": "BYOD",
+          "expansion": "Bring Your Own Device",
+          "note": "Policy governing personal smartphones or laptops accessing corporate networks, typically requiring MDM, containerization, and remote-wipe consent."
+        },
+        {
+          "term": "AUP",
+          "expansion": "Acceptable Use Policy",
+          "note": "Mandatory agreement defining permitted and prohibited employee behavior on organizational systems, networks, and data."
+        },
+        {
+          "term": "BCP",
+          "expansion": "Business Continuity Plan",
+          "note": "Governance plan ensuring essential business functions continue operating during major emergencies or outages."
+        },
+        {
+          "term": "DRP",
+          "expansion": "Disaster Recovery Plan",
+          "note": "Technical plan outlining procedures to recover IT infrastructure, applications, and data after a catastrophic event."
+        },
+        {
+          "term": "NDA",
+          "expansion": "Non-Disclosure Agreement",
+          "note": "Legally binding confidentiality contract protecting sensitive organizational or third-party information from unauthorized disclosure."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "An enterprise mandates 'all laptops must use full-disk encryption with AES-256 and a minimum 14-character passphrase.' Which GRC artifact defines this exact requirement?",
+          "back": "A security standard (or baseline), because it translates a high-level encryption policy into mandatory, measurable technical specifications."
+        },
+        {
+          "front": "During an active ransomware alert, a SOC analyst follows a numbered checklist detailing exactly which host isolation commands to run and which tickets to open. What artifact is this?",
+          "back": "A procedure—specifically a runbook or Standard Operating Procedure (SOP)."
+        },
+        {
+          "front": "How does a guideline differ from a baseline or standard during an internal compliance audit?",
+          "back": "Guidelines (such as advisories, reference architectures, or benchmarks) are non-mandatory recommendations for best practice, whereas standards and baselines are enforceable requirements."
+        },
+        {
+          "front": "A security researcher discovers an unpatched flaw in a company's public web portal and looks for safe-harbor rules and reporting channels. Which policy governs this?",
+          "back": "A Vulnerability Disclosure Policy (VDP), which defines authorized reporting methods, timelines, and expectations for external researchers."
+        },
+        {
+          "front": "Which policy explicitly requires employees to lock file cabinets, store sensitive printouts, and lock workstations whenever stepping away from their desks?",
+          "back": "A Clean Desk Policy, which reduces physical shoulder-surfing and theft risks for printed or displayed sensitive information."
+        }
+      ]
+    },
+    "5.2": {
+      "summary": "Explains the end-to-end risk management lifecycle—from asset identification and qualitative/quantitative analysis to risk register tracking, treatment options, and business impact decisions.",
+      "keyTakeaways": [
+        "Risk management starts with identifying assets and assigning stakeholder ownership, followed by scoring and categorizing risks in a living risk register reviewed regularly with leadership.",
+        "Risk analysis evaluates impact, likelihood, and existing mitigations using either qualitative methods (expert judgment, high/medium/low matrices) or quantitative formulas (AV, EF, SLE, ARO, ALE).",
+        "Four core risk treatment strategies exist: mitigate (apply controls), transfer (insurance or outsourcing), avoid (stop the risky activity), and accept (acknowledge within risk appetite).",
+        "Residual risk is the risk remaining after controls are applied; management oversight and stakeholders determine whether residual risk falls within the organization's risk appetite.",
+        "A Business Impact Analysis (BIA) identifies mission-critical processes, single points of failure, and financial/regulatory/legal impacts to prioritize recovery and risk decisions."
+      ],
+      "examTip": "SLE/ARO/ALE calculation trap: Always compute SLE = AV × EF (Asset Value × Exposure Factor as a decimal), then ALE = SLE × ARO (Annualized Rate of Occurrence). For a control to be cost-effective, its annual cost must be less than the reduction in ALE. Watch for multi-year AROs: an event once every 5 years has an ARO of 0.2, not 5!",
+      "acronyms": [
+        {
+          "term": "BIA",
+          "expansion": "Business Impact Analysis",
+          "note": "Assessment identifying critical business functions, dependencies, and the operational/financial consequences of disruption."
+        },
+        {
+          "term": "SLE",
+          "expansion": "Single Loss Expectancy",
+          "note": "Expected monetary loss from a single occurrence of a threat event, calculated as Asset Value (AV) × Exposure Factor (EF)."
+        },
+        {
+          "term": "ALE",
+          "expansion": "Annualized Loss Expectancy",
+          "note": "Expected annual monetary loss from a specific risk, calculated as SLE × Annualized Rate of Occurrence (ARO)."
+        },
+        {
+          "term": "ARO",
+          "expansion": "Annualized Rate of Occurrence",
+          "note": "Estimated frequency with which a threat event is expected to happen per year (e.g., 0.25 for once every 4 years)."
+        },
+        {
+          "term": "EF",
+          "expansion": "Exposure Factor",
+          "note": "Percentage of an asset's value lost in a single threat event, expressed as a decimal from 0.0 to 1.0."
+        },
+        {
+          "term": "AV",
+          "expansion": "Asset Value",
+          "note": "Total monetary value of an asset used as the baseline input for quantitative risk calculations."
+        },
+        {
+          "term": "RMF",
+          "expansion": "Risk Management Framework",
+          "note": "Structured methodology (such as NIST RMF) integrating security categorization, control selection, implementation, assessment, authorization, and monitoring."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "A data center worth $2,000,000 faces a flood threat with a 30% exposure factor that occurs once every 5 years. What are the SLE and ALE?",
+          "back": "SLE = $2,000,000 × 0.30 = $600,000. ARO = 1/5 = 0.2. ALE = $600,000 × 0.2 = $120,000 per year."
+        },
+        {
+          "front": "A company decides not to launch an unencrypted legacy payment portal in a high-risk region because the regulatory fines outweigh potential revenue. Which risk treatment strategy is this?",
+          "back": "Risk avoidance—eliminating the risk entirely by choosing not to engage in the risky business activity."
+        },
+        {
+          "front": "After deploying MFA and EDR, a security team estimates a small remaining likelihood of account takeover and presents it to executives for sign-off. What is this remaining risk called?",
+          "back": "Residual risk—and executive sign-off represents risk acceptance if it falls within organizational risk appetite."
+        },
+        {
+          "front": "When is qualitative risk analysis preferred over quantitative risk analysis?",
+          "back": "When reliable monetary figures or historical probability statistics are unavailable, or when rapid risk prioritization using impact/likelihood scales (e.g., High/Medium/Low) is needed."
+        },
+        {
+          "front": "What is the purpose of a risk register in ongoing risk governance?",
+          "back": "It acts as a centralized, living log of identified risks, owners, scores, treatment plans, and residual risk status used for communication and periodic management reviews."
+        }
+      ]
+    },
+    "5.3": {
+      "summary": "Examines third-party risk management across vendor selection, contractual agreements, continuous monitoring, operational constraints, and penetration testing rules of engagement.",
+      "keyTakeaways": [
+        "Vendor selection uses structured procurement artifacts—EOI, RFI, RFP, and RFQ—paired with security due diligence and conflict-of-interest checks before onboarding.",
+        "Agreements define distinct legal and operational boundaries: NDAs protect secrets, MSAs set overarching legal terms, SOWs detail deliverables, SLAs/SLOs enforce performance metrics, and MOUs/MOAs establish interagency intent or commitments.",
+        "Post-onboarding vendor monitoring enforces right-to-audit clauses, service-level tracking, vendor registries, periodic assessments, compliance attestations (e.g., SOC 2), and authorized penetration testing.",
+        "Third-party risk decisions must account for real-world constraints: staffing/resource limits, geography and legal jurisdiction, ROI, vendor lock-in, and assurance mechanisms.",
+        "Rules of Engagement (ROE) explicitly authorize scope, timing, escalation contacts, and prohibited techniques before any third-party security or penetration test begins."
+      ],
+      "examTip": "SLA vs. SLO vs. NDA vs. MSA vs. SOW: An NDA protects confidential information; an MSA sets master legal/liability terms across a long-term relationship; an SOW defines specific project deliverables and timelines; an SLA is the binding contract guaranteeing metrics like 99.9% uptime with penalties; and an SLO is an internal or target metric inside the SLA. For procurement: RFI gathers vendor capabilities, RFP solicits full solution proposals, and RFQ requests pricing for defined specs.",
+      "acronyms": [
+        {
+          "term": "RFP",
+          "expansion": "Request for Proposal",
+          "note": "Formal procurement document inviting vendors to submit detailed technical solutions, security controls, and pricing."
+        },
+        {
+          "term": "RFI",
+          "expansion": "Request for Information",
+          "note": "Early-stage inquiry used to survey the market and understand available vendor capabilities before drafting requirements."
+        },
+        {
+          "term": "RFQ",
+          "expansion": "Request for Quote",
+          "note": "Solicitation requesting exact pricing for well-defined, standardized products or services."
+        },
+        {
+          "term": "EOI",
+          "expansion": "Expression of Interest",
+          "note": "Preliminary notice allowing prospective suppliers to indicate interest and basic qualifications for an upcoming project."
+        },
+        {
+          "term": "SLA",
+          "expansion": "Service-Level Agreement",
+          "note": "Binding contract specifying guaranteed availability, response times, and remedies or penalties if targets are missed."
+        },
+        {
+          "term": "SLO",
+          "expansion": "Service-Level Objective",
+          "note": "Specific measurable target metric (such as mean response time or uptime percentage) tracked within an SLA."
+        },
+        {
+          "term": "MOU",
+          "expansion": "Memorandum of Understanding",
+          "note": "Formal document outlining shared goals and mutual understanding between parties, generally less legally binding than a contract."
+        },
+        {
+          "term": "MOA",
+          "expansion": "Memorandum of Agreement",
+          "note": "Written agreement detailing specific responsibilities and conditional commitments between cooperating organizations."
+        },
+        {
+          "term": "NDA",
+          "expansion": "Non-Disclosure Agreement",
+          "note": "Contract legally prohibiting vendors or partners from sharing proprietary or confidential information disclosed during evaluation or service."
+        },
+        {
+          "term": "MSA",
+          "expansion": "Master Services Agreement",
+          "note": "Overarching contract establishing baseline legal, liability, IP, and dispute terms so individual projects only need new SOWs."
+        },
+        {
+          "term": "SOW",
+          "expansion": "Statement of Work",
+          "note": "Project-specific document under an MSA defining exact deliverables, milestones, scope, and acceptance criteria."
+        },
+        {
+          "term": "ROI",
+          "expansion": "Return on Investment",
+          "note": "Financial metric comparing the expected risk-reduction or business value of a vendor/control against its total cost."
+        },
+        {
+          "term": "ROE",
+          "expansion": "Rules of Engagement",
+          "note": "Authorized agreement defining scope, allowed/prohibited actions, testing windows, and emergency contacts for security assessments."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "An organization wants to compare cloud SIEM vendors' architecture and compliance certifications before writing formal requirements, and later needs exact pricing for 5,000 endpoints. Which two documents should it issue in order?",
+          "back": "First an RFI (Request for Information) to survey capabilities, followed by an RFQ (Request for Quote) for exact pricing on defined quantities (or RFP if soliciting full custom proposals)."
+        },
+        {
+          "front": "A vendor already signed an overarching contract covering indemnification, governing law, and payment terms. Now the security team wants to hire them for a 6-week cloud migration project. Which document is needed?",
+          "back": "A Statement of Work (SOW), which defines project-specific scope, deliverables, and schedule under the existing Master Services Agreement (MSA)."
+        },
+        {
+          "front": "Why is a 'right-to-audit' clause critical in third-party vendor agreements?",
+          "back": "It legally empowers the organization (or independent assessors) to inspect the vendor's security controls, logs, and compliance posture rather than relying solely on self-attestation."
+        },
+        {
+          "front": "What risk arises when a company builds its entire authentication pipeline around proprietary APIs of a single cloud provider with prohibitive data-egress fees?",
+          "back": "Vendor lock-in—making migration to another provider financially or technically impractical if the vendor raises prices, suffers outages, or fails an audit."
+        },
+        {
+          "front": "Before a third-party red team begins testing a SaaS partner's API, which document must specify IP ranges, testing hours, and DoS prohibitions?",
+          "back": "Rules of Engagement (ROE), which establishes written authorization and strict operational boundaries."
+        }
+      ]
+    },
+    "5.4": {
+      "summary": "Summarizes compliance program operations—including targeted regulatory training, attestations, non-compliance penalties, data privacy rights, controller/processor roles, and legal holds.",
+      "keyTakeaways": [
+        "Effective compliance training extends beyond general security to mandatory data handling, anti-money laundering/counter-terrorism financing (AML/CTF), and anti-bribery obligations.",
+        "Compliance monitoring tracks policy acknowledgements and formal attestations to prove workforce and vendor adherence to auditors.",
+        "Non-compliance carries severe consequences: regulatory fines, contractual penalties, sanctions, reputational damage, legal liability, and loss of operating licenses.",
+        "Modern privacy regulations enforce individual rights—right to be forgotten (erasure), opt-in/opt-out consent, data correction, and processing restrictions—while separating data controller from data processor obligations.",
+        "Legal compliance requires enforcing legal holds that suspend automated deletion/retention schedules when litigation or regulatory orders arise."
+      ],
+      "examTip": "Controller vs. processor & legal hold trap: A Data Controller decides why and how personal data is processed (and bears primary regulatory accountability for consent and deletion requests), while a Data Processor processes data strictly on the controller's instructions (e.g., a cloud payroll SaaS). Also remember that a legal hold overrides normal data retention/destruction schedules—never purge records subject to litigation!",
+      "acronyms": [
+        {
+          "term": "AML",
+          "expansion": "Anti-Money Laundering",
+          "note": "Laws and monitoring controls requiring financial institutions to detect, prevent, and report illicit money-laundering activity."
+        },
+        {
+          "term": "CTF",
+          "expansion": "Counter-Terrorism Financing",
+          "note": "Compliance regulations paired with AML to block and report financial transactions linked to terrorist organizations."
+        },
+        {
+          "term": "GDPR",
+          "expansion": "General Data Protection Regulation",
+          "note": "EU privacy framework establishing strict consent rules, breach notification windows, data subject rights, and steep turnover-based fines."
+        },
+        {
+          "term": "CCPA",
+          "expansion": "California Consumer Privacy Act",
+          "note": "State privacy law granting California residents rights to know, delete, and opt out of the sale/sharing of personal information."
+        },
+        {
+          "term": "HIPAA",
+          "expansion": "Health Insurance Portability and Accountability Act",
+          "note": "US federal law mandating administrative, physical, and technical safeguards for Protected Health Information (PHI)."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "An e-commerce retailer uses a third-party email marketing platform to send promotional campaigns to EU customers. Under privacy law, which organization is the Data Controller and which is the Data Processor?",
+          "back": "The e-commerce retailer is the Data Controller (it determines the purpose and means of processing customer data), and the email platform is the Data Processor acting on its instructions."
+        },
+        {
+          "front": "A company's data retention policy automatically purges emails after 3 years, but legal counsel notifies IT of an impending patent lawsuit involving a product team. What must IT do immediately?",
+          "back": "Place a legal hold on all relevant accounts and backups, suspending automated deletion to preserve evidence and avoid spoliation sanctions."
+        },
+        {
+          "front": "A customer submits a request under GDPR demanding that a company erase all personal profile data and stop all future analytics processing. Which two privacy rights are being exercised?",
+          "back": "The right to be forgotten (erasure) and processing prevention/restriction."
+        },
+        {
+          "front": "How do attestations and acknowledgements support compliance monitoring?",
+          "back": "Acknowledgements record that personnel read and understood a policy, while attestations provide formal signed/logged verification that controls or practices meet compliance requirements."
+        },
+        {
+          "front": "Aside from monetary fines, what business-ending consequence can repeated regulatory non-compliance trigger for a bank or healthcare provider?",
+          "back": "Loss of license to operate, alongside sanctions, contractual termination, legal action, and long-term reputational damage."
+        }
+      ]
+    },
+    "5.5": {
+      "summary": "Covers audit scoping, internal vs. external engagements, evidence gathering using threat frameworks, penetration testing models, reconnaissance modes, and functional vs. behavioral testing.",
+      "keyTakeaways": [
+        "Audits begin with an audit charter defining authority, scope, and frequency, and gather evidence via sampling, interviews, questionnaires, assertions, and threat frameworks (MITRE ATT&CK, Cyber Kill Chain, Diamond Model).",
+        "Internal engagements (compliance checks, audit committee reviews, self-assessments) and external engagements (independent third-party audits, regulatory examinations, gap analysis, benchmarking) serve distinct assurance needs.",
+        "Penetration tests vary by prior knowledge (known, partially known, unknown environment), scope (physical, offensive, defensive, integrated), and reconnaissance style (passive OSINT vs. active scanning).",
+        "Security frameworks span industry-based (PCI DSS), international (ISO/IEC 27001), and region-specific/national (NIST, GDPR-aligned) standards.",
+        "Testing methodologies distinguish functional testing (verifying controls work as designed) from behavioral testing (observing how systems or users respond under realistic attack or stress conditions)."
+      ],
+      "examTip": "Known vs. unknown vs. partially known pen test & passive vs. active recon: Known environment (white/crystal box) gives testers full diagrams/source/credentials for deep coverage; unknown (black box) gives zero internal info to simulate an external attacker; partially known (gray box) provides limited user credentials or architecture summaries for realistic insider/breach efficiency. Passive recon gathers OSINT without touching target systems, while active recon probes the target directly and leaves log artifacts.",
+      "acronyms": [
+        {
+          "term": "MITRE ATT&CK",
+          "expansion": "MITRE Adversarial Tactics, Techniques, and Common Knowledge",
+          "note": "Globally accessible knowledge base mapping adversary tactics and techniques used during threat modeling, detection engineering, and assessments."
+        },
+        {
+          "term": "SOC 2",
+          "expansion": "System and Organization Controls 2",
+          "note": "Auditing standard evaluating service organizations against Trust Services Criteria (security, availability, processing integrity, confidentiality, privacy)."
+        },
+        {
+          "term": "ISO/IEC 27001",
+          "expansion": "International Organization for Standardization / International Electrotechnical Commission 27001",
+          "note": "International standard specifying requirements for establishing, implementing, maintaining, and continually improving an Information Security Management System (ISMS)."
+        },
+        {
+          "term": "NIST",
+          "expansion": "National Institute of Standards and Technology",
+          "note": "US standards body publishing widely adopted cybersecurity frameworks and guidance such as NIST CSF and SP 800-53."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "A penetration tester is given a standard employee login and a high-level network diagram—but no source code or admin credentials—to test lateral movement efficiency. Which test type is this?",
+          "back": "A partially known environment (gray-box) penetration test."
+        },
+        {
+          "front": "What distinguishes passive reconnaissance from active reconnaissance during an authorized assessment?",
+          "back": "Passive recon collects public OSINT (DNS records, WHOIS, job postings, certificate logs) without sending packets to target systems, whereas active recon directly scans ports/services and is detectable by target defenses."
+        },
+        {
+          "front": "Which document formally grants internal auditors the authority, independence, objectives, and scope to examine systems across departments?",
+          "back": "An audit charter, typically approved by senior leadership or the board's audit committee."
+        },
+        {
+          "front": "A company compares its current IAM controls against ISO/IEC 27001 requirements to identify missing safeguards before scheduling a certification audit. What engagement type is this?",
+          "back": "A gap analysis—evaluating the difference between current security posture and a target framework or standard."
+        },
+        {
+          "front": "How do the Cyber Kill Chain and Diamond Model differ when analyzing an intrusion?",
+          "back": "The Cyber Kill Chain models the sequential stages of an attack (recon to actions on objectives), whereas the Diamond Model correlates four core facets of an event: adversary, capability, infrastructure, and victim."
+        }
+      ]
+    },
+    "5.6": {
+      "summary": "Applies security awareness training strategies—lifecycle training types, delivery platforms, behavior risk metrics, and high-priority topics like BEC, BYOD, hybrid work, and OPSEC.",
+      "keyTakeaways": [
+        "Effective awareness programs combine four training cadences: initial/onboarding for new hires, ongoing periodic refreshers, targeted role-based training (e.g., finance, admins, devs), and corrective training after policy violations or phishing clicks.",
+        "Training delivery leverages Learning Management Systems (LMS), self-service portals, one-to-many broadcasts/workshops, and one-to-one coaching for high-risk individuals.",
+        "Program effectiveness is measured via completion metrics, phishing simulation click/report rates, managerial dashboards, and personnel behavior risk scoring.",
+        "Core topics address social engineering, Business Email Compromise (BEC), credential hygiene, remote/hybrid work, BYOD, unknown removable media/cables, emerging threats (deepfakes/AI phishing), situational awareness, and OPSEC."
+      ],
+      "examTip": "Targeted vs. corrective training & BEC vs. generic phishing: Targeted training is proactive and role-based (e.g., teaching finance staff to verify wire requests or developers secure coding), whereas corrective training is reactive after an employee fails a phishing test or violates policy. BEC relies on impersonating executives or vendors via email to authorize fraudulent wire transfers or gift cards—often without malware or malicious links—so technical AV alone won't stop it.",
+      "acronyms": [
+        {
+          "term": "LMS",
+          "expansion": "Learning Management System",
+          "note": "Centralized platform used to assign, deliver, track, and report completion of security awareness and compliance training."
+        },
+        {
+          "term": "BYOD",
+          "expansion": "Bring Your Own Device",
+          "note": "Training topic covering user responsibilities for securing personal devices that access corporate email, apps, or data."
+        },
+        {
+          "term": "BEC",
+          "expansion": "Business Email Compromise",
+          "note": "Targeted social-engineering scam where attackers spoof or hijack executive/vendor email accounts to trick staff into fraudulent wire transfers or data disclosure."
+        },
+        {
+          "term": "OPSEC",
+          "expansion": "Operational Security",
+          "note": "Practice of protecting sensitive everyday operational details (such as travel schedules, badge photos, or org charts) from adversary observation."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "An accounts-payable clerk receives an urgent email appearing to be from the CFO asking for an immediate $85,000 vendor wire transfer with no attachments or links. What attack is this, and what training addresses it?",
+          "back": "Business Email Compromise (BEC); address it with targeted role-based training for finance staff requiring out-of-band voice verification for payment changes."
+        },
+        {
+          "front": "After an employee repeatedly clicks simulated phishing links and plugs an unmarked USB drive into a workstation, HR assigns a mandatory 1-on-1 module. Which training type is this?",
+          "back": "Corrective training (triggered reactively by risky behavior or policy violations), delivered via a one-to-one or LMS intervention."
+        },
+        {
+          "front": "Why do security awareness programs warn staff against posting office badge selfies or discussing internal IT migration timelines on social media?",
+          "back": "Both violate Operational Security (OPSEC) by leaking actionable intelligence that attackers use to craft convincing pretexting, physical tailgating, or phishing attacks."
+        },
+        {
+          "front": "How should a CISO demonstrate to leadership that security awareness training is actually reducing human risk rather than just checking a box?",
+          "back": "Track behavioral metrics beyond completion rates—such as phishing report rates, repeat-click trends, and personnel behavior risk scoring in managerial reports."
+        },
+        {
+          "front": "An employee traveling on a hybrid work schedule finds a free charging cable in an airport lounge and plugs it into a corporate laptop. Which awareness topic directly covers this risk?",
+          "back": "Removable media and cables (alongside remote/hybrid work situational awareness), which warns against malicious hardware implants like compromised USB drives or attack cables."
+        }
+      ]
+    }
+  }
+}

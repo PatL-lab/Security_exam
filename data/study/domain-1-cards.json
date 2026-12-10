@@ -1,0 +1,197 @@
+{
+  "domainId": "1",
+  "objectives": {
+    "1.1": {
+      "summary": "Explains foundational security principles—defense in depth, CIA, AAA, non-repudiation, Zero Trust, and least privilege—alongside how security controls are classified by implementation category and functional type.",
+      "keyTakeaways": [
+        "Defense in depth layers independent technical, operational, physical, and managerial controls so a single control failure does not expose the asset.",
+        "The CIA triad protects Confidentiality (preventing unauthorized disclosure), Integrity (preventing unauthorized modification), and Availability (ensuring reliable access), while non-repudiation proves who performed an action.",
+        "AAA verifies identity (Authentication), enforces permissions (Authorization), and logs activity for auditing and forensics (Accounting).",
+        "Zero Trust ('never trust, always verify') eliminates implicit network trust by continuously validating user identity, device posture, and context, paired with least privilege (minimum access required).",
+        "Control categories describe how a control is implemented: Technical/logical (firewalls, encryption), Managerial/administrative (policies, risk assessments), Physical/environmental (badges, HVAC), and Operational (security awareness training, incident drills).",
+        "Control types describe when and why a control acts: Preventive (stops an incident), Deterring (discourages attempts), Detective (identifies activity), Corrective (restores state), Compensating (alternative control), and Directive (mandates compliant behavior)."
+      ],
+      "examTip": "Separate Control Categories (HOW it is built: Technical, Managerial, Physical, Operational) from Control Types (WHAT it does: Preventive, Deterring, Detective, Corrective, Compensating, Directive). For example, a warning sign is Physical + Deterring/Directive, whereas a firewall rule is Technical + Preventive, and an acceptable use policy is Managerial + Directive.",
+      "acronyms": [
+        {
+          "term": "CIA",
+          "expansion": "Confidentiality, Integrity, and Availability",
+          "note": "The core triad of information security objectives governing data protection, accuracy, and uptime."
+        },
+        {
+          "term": "AAA",
+          "expansion": "Authentication, Authorization, and Accounting",
+          "note": "The access control framework that verifies who a subject is, what they can access, and what actions are logged."
+        },
+        {
+          "term": "ZTA",
+          "expansion": "Zero Trust Architecture",
+          "note": "A security model requiring continuous verification of every user, device, and request regardless of network location."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "A user digitally signs an electronic contract and later claims they never sent it. Which security concept directly counters this claim?",
+          "back": "Non-repudiation—combining authentication and cryptographic integrity (digital signatures) so the sender cannot credibly deny performing the action."
+        },
+        {
+          "front": "An organization cannot patch a legacy medical device immediately, so it places the device on an isolated VLAN with strict firewall rules. What control type is this?",
+          "back": "A compensating control—an alternative safeguard deployed when the primary control (patching) is not feasible."
+        },
+        {
+          "front": "How do deterring (deterrent) controls differ from preventive controls?",
+          "back": "Deterring controls discourage an attacker from attempting a breach (e.g., warning banners, visible cameras), whereas preventive controls physically or logically block the action from succeeding (e.g., locks, ACLs)."
+        },
+        {
+          "front": "Which AAA component is responsible for capturing session duration, commands executed, and failed login timestamps in centralized logs?",
+          "back": "Accounting—recording subject activity for auditing, forensics, and billing."
+        },
+        {
+          "front": "Under Zero Trust principles, why is a laptop on the corporate internal LAN still denied access to a finance app without device health verification?",
+          "back": "Zero Trust assumes the internal network may already be compromised and enforces continuous authentication, authorization, and least privilege per request rather than trusting network location."
+        }
+      ]
+    },
+    "1.2": {
+      "summary": "Tests how structured change management—from CAB approvals and impact analysis to rollback planning, technical dependencies, and version control—prevents outages and unintended security gaps.",
+      "keyTakeaways": [
+        "Business governance assigns clear ownership and stakeholder review, requiring Change Advisory Board (CAB) approval, documented impact analysis, and verified test results before production deployment.",
+        "Standard Operating Procedures (SOPs) and scheduled maintenance windows standardize execution and minimize disruption during planned changes.",
+        "Backout planning defines how to revert to the last known-good state if a change fails, whereas fail forward applies a fix on top of the failed state when rollback is unsafe or impossible.",
+        "Technical implications include updating allow/deny lists, respecting restricted activities, accounting for downtime and service/application restarts, and checking legacy application dependencies.",
+        "Post-change documentation updates network/architecture diagrams and policies/procedures, while version control (VCS) tracks revisions and enables rapid comparison or restoration."
+      ],
+      "examTip": "Know Backout Plan vs. Fail Forward on scenario questions: choose a backout plan when you need to cleanly undo a failed change to restore service; choose fail forward when rolling back would cause data loss or break forward-only changes (such as irreversible database schema updates or urgent security hotfixes).",
+      "acronyms": [
+        {
+          "term": "CAB",
+          "expansion": "Change Advisory Board",
+          "note": "A cross-functional group that evaluates risk, impact, and test results before approving changes to production systems."
+        },
+        {
+          "term": "SOP",
+          "expansion": "Standard Operating Procedure",
+          "note": "Step-by-step documented instructions ensuring repeatable, low-risk execution of operational and change tasks."
+        },
+        {
+          "term": "VCS",
+          "expansion": "Version Control System",
+          "note": "Tooling that tracks configuration, code, and documentation revisions with full audit history and rollback capability."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "During a firewall rule change in a maintenance window, an application loses database connectivity and cannot wait for troubleshooting. Which change management artifact should the engineer execute?",
+          "back": "The backout plan—reverting the firewall configuration to the pre-change baseline to restore service immediately."
+        },
+        {
+          "front": "When is a 'fail forward' strategy chosen instead of a traditional backout plan?",
+          "back": "When rolling back is more disruptive or impossible (e.g., irreversible data/schema migrations or active security breaches), so teams deploy a hotfix forward instead."
+        },
+        {
+          "front": "Why must legacy applications and service dependencies be evaluated during impact analysis?",
+          "back": "A routine OS patch, TLS update, or service restart can silently break tightly coupled legacy components or alter allow/deny list behavior."
+        },
+        {
+          "front": "What are the final required steps after successfully deploying an approved network security change?",
+          "back": "Verify operational health, update network diagrams and policies/procedures to reflect the new baseline, and commit updated artifacts to version control."
+        },
+        {
+          "front": "An engineer bypasses the CAB to push an unscheduled configuration tweak that takes down a customer portal. Which two change management controls were violated?",
+          "back": "The CAB approval process (risk/stakeholder sign-off and test verification) and adherence to an approved maintenance window."
+        }
+      ]
+    },
+    "1.3": {
+      "summary": "Covers selecting and applying appropriate cryptographic solutions—including PKI, digital certificates, symmetric and asymmetric encryption, hashing, salting, and obfuscation—to protect data at rest and in transit.",
+      "keyTakeaways": [
+        "Public Key Infrastructure (PKI) pairs a publicly shared key with a closely guarded private key, optionally using key escrow so authorized parties can recover decryption keys if an employee leaves or loses a key.",
+        "Certificates bind identities to public keys via a Certificate Authority (CA) and root of trust; admins generate a Certificate Signing Request (CSR) for third-party CAs, use wildcard certificates for multiple subdomains, or use self-signed certs only in closed test/internal contexts.",
+        "Revoked certificates are checked via downloaded Certificate Revocation Lists (CRLs) or real-time Online Certificate Status Protocol (OCSP) queries (or OCSP stapling).",
+        "Symmetric encryption (e.g., AES) uses one shared key for fast bulk encryption of data at rest (full disk, partition, file, volume, database, record), while asymmetric encryption (e.g., RSA, ECC) uses key pairs for key exchange and transport protocols (e.g., TLS).",
+        "Digital signatures sign a cryptographic hash of a message with the sender's private key to guarantee integrity, authentication, and non-repudiation.",
+        "One-way hashing algorithms (e.g., SHA-256) verify integrity, salting adds unique random data before hashing passwords to defeat rainbow tables, and obfuscation (e.g., tokenization, steganography, code obfuscation) hides meaning without necessarily providing strong encryption."
+      ],
+      "examTip": "Watch the CRL vs. OCSP vs. OCSP Stapling trap: CRLs are static lists downloaded periodically (which can be stale or large); OCSP checks certificate status in real time with the CA; OCSP stapling has the web server fetch the CA's signed OCSP response and staple it to the TLS handshake for speed and client privacy.",
+      "acronyms": [
+        {
+          "term": "PKI",
+          "expansion": "Public Key Infrastructure",
+          "note": "The policies, roles, hardware, and software used to create, manage, distribute, and revoke digital certificates."
+        },
+        {
+          "term": "CA",
+          "expansion": "Certificate Authority",
+          "note": "A trusted entity that verifies identities and digitally signs certificates to establish a root of trust."
+        },
+        {
+          "term": "CRL",
+          "expansion": "Certificate Revocation List",
+          "note": "A periodically published list of serial numbers for certificates invalidated before their expiration dates."
+        },
+        {
+          "term": "OCSP",
+          "expansion": "Online Certificate Status Protocol",
+          "note": "A protocol for checking a certificate's revocation status in real time rather than downloading a full CRL."
+        },
+        {
+          "term": "CSR",
+          "expansion": "Certificate Signing Request",
+          "note": "An encoded file containing a public key and identity details submitted to a CA to obtain a signed certificate."
+        },
+        {
+          "term": "AES",
+          "expansion": "Advanced Encryption Standard",
+          "note": "A widely used symmetric block cipher (128/192/256-bit keys) ideal for fast bulk encryption at rest and in transit."
+        },
+        {
+          "term": "RSA",
+          "expansion": "Rivest-Shamir-Adleman",
+          "note": "A classic asymmetric algorithm used for key exchange and digital signatures, typically requiring larger keys (2048+ bits) than ECC."
+        },
+        {
+          "term": "ECC",
+          "expansion": "Elliptic Curve Cryptography",
+          "note": "An asymmetric approach achieving equivalent security to RSA with much shorter keys, ideal for mobile and constrained devices."
+        },
+        {
+          "term": "TLS",
+          "expansion": "Transport Layer Security",
+          "note": "The standard cryptographic protocol securing data in transit by negotiating asymmetric key exchange and symmetric session encryption."
+        },
+        {
+          "term": "SHA",
+          "expansion": "Secure Hash Algorithm",
+          "note": "A family of one-way cryptographic hash functions (e.g., SHA-256) used to verify data integrity and build digital signatures."
+        },
+        {
+          "term": "HMAC",
+          "expansion": "Hash-based Message Authentication Code",
+          "note": "A keyed hash construction that verifies both data integrity and message authenticity using a shared secret."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Which key is used to create a digital signature, and which key is used by recipients to verify it?",
+          "back": "The sender signs the message hash with their private key; any recipient verifies it using the sender's public key."
+        },
+        {
+          "front": "Why does an authentication database add a unique random salt to every user password before hashing?",
+          "back": "Salting ensures identical passwords produce completely different hashes, defeating precomputed rainbow tables and preventing attackers from spotting duplicate passwords."
+        },
+        {
+          "front": "A company hosts 15 subdomains under *.example.com on multiple web servers. Which certificate type simplifies deployment without listing every hostname?",
+          "back": "A wildcard certificate (*.example.com)—though compromising its private key puts all covered subdomains at risk."
+        },
+        {
+          "front": "What is the key difference between full-disk encryption and database/record-level encryption?",
+          "back": "Full-disk encryption protects against physical theft of powered-off storage, whereas database/record-level encryption protects sensitive fields even when the OS and database are running."
+        },
+        {
+          "front": "Why should an organization implement key escrow for employees' file-encryption keys?",
+          "back": "Key escrow securely stores a backup copy of decryption keys so authorized administrators can recover business data if an employee leaves or loses their key."
+        }
+      ]
+    }
+  }
+}

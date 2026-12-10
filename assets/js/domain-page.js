@@ -60,6 +60,13 @@ const PLAY_ICON_SVG = `
   </svg>
 `;
 
+const CARDS_ICON_SVG = `
+  <svg class="cards-pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect x="3" y="7" width="13" height="14" rx="2"></rect>
+    <path d="M7 7V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-3"></path>
+  </svg>
+`;
+
 function buildVideoUrl(videoId, playlistId) {
   return `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}&list=${encodeURIComponent(playlistId)}`;
 }
@@ -106,6 +113,17 @@ async function fetchJson(path) {
   return response.json();
 }
 
+async function fetchOptionalJson(path) {
+  try {
+    const response = await fetch(path);
+    if (!response.ok) return { objectives: {} };
+    const data = await response.json();
+    return data && typeof data === 'object' ? data : { objectives: {} };
+  } catch {
+    return { objectives: {} };
+  }
+}
+
 function getTopicLabel(topic) {
   if (typeof topic === 'string') return topic;
   return topic?.label ?? topic?.title ?? topic?.text ?? '';
@@ -129,19 +147,64 @@ function itemMatchesQuery(node, lowerQuery) {
   return getSubItems(node).some((child) => itemMatchesQuery(child, lowerQuery));
 }
 
-function objectiveMatchesQuery(objective, query) {
+function summaryMatchesQuery(studyCard, lowerQuery) {
+  if (!studyCard || !lowerQuery) return false;
+  if (String(studyCard.summary || '').toLowerCase().includes(lowerQuery)) return true;
+  if (String(studyCard.examTip || '').toLowerCase().includes(lowerQuery)) return true;
+  const takeaways = Array.isArray(studyCard.keyTakeaways) ? studyCard.keyTakeaways : [];
+  if (takeaways.some((t) => String(t || '').toLowerCase().includes(lowerQuery))) {
+    return true;
+  }
+  const acronyms = Array.isArray(studyCard.acronyms) ? studyCard.acronyms : [];
+  return acronyms.some(
+    (a) =>
+      String(a?.term || '').toLowerCase().includes(lowerQuery) ||
+      String(a?.expansion || '').toLowerCase().includes(lowerQuery) ||
+      String(a?.note || '').toLowerCase().includes(lowerQuery)
+  );
+}
+
+function flashcardsMatchQuery(studyCard, lowerQuery) {
+  if (!studyCard || !lowerQuery) return false;
+  const flashcards = Array.isArray(studyCard.flashcards) ? studyCard.flashcards : [];
+  return flashcards.some(
+    (card) =>
+      String(card?.front || '').toLowerCase().includes(lowerQuery) ||
+      String(card?.back || '').toLowerCase().includes(lowerQuery)
+  );
+}
+
+function videosMatchQuery(objective, lowerQuery) {
+  if (!lowerQuery) return false;
+  const videos = Array.isArray(objective?.videos) ? objective.videos : [];
+  return videos.some(
+    (video) =>
+      String(video?.title || '').toLowerCase().includes(lowerQuery) ||
+      String(video?.sourceObjective || '').toLowerCase().includes(lowerQuery)
+  );
+}
+
+function getTabMatches(objective, studyCard, query) {
+  const trimmed = query.trim().toLowerCase();
+  if (!trimmed) {
+    return { topics: false, summary: false, flashcards: false, videos: false };
+  }
+  const topics = Array.isArray(objective?.topics) ? objective.topics : [];
+  return {
+    topics: topics.some((topic) => itemMatchesQuery(topic, trimmed)),
+    summary: summaryMatchesQuery(studyCard, trimmed),
+    flashcards: flashcardsMatchQuery(studyCard, trimmed),
+    videos: videosMatchQuery(objective, trimmed)
+  };
+}
+
+function objectiveMatchesQuery(objective, studyCard, query) {
   const trimmed = query.trim().toLowerCase();
   if (!trimmed) return true;
   if (String(objective.id).toLowerCase().includes(trimmed)) return true;
   if (String(objective.title || '').toLowerCase().includes(trimmed)) return true;
-  const topics = Array.isArray(objective.topics) ? objective.topics : [];
-  if (topics.some((topic) => itemMatchesQuery(topic, trimmed))) return true;
-  const videos = Array.isArray(objective.videos) ? objective.videos : [];
-  return videos.some(
-    (video) =>
-      String(video?.title || '').toLowerCase().includes(trimmed) ||
-      String(video?.sourceObjective || '').toLowerCase().includes(trimmed)
-  );
+  const matches = getTabMatches(objective, studyCard, trimmed);
+  return matches.topics || matches.summary || matches.flashcards || matches.videos;
 }
 
 function appendHighlightedText(element, text, query) {
@@ -286,10 +349,12 @@ async function initDomainPage() {
 
   let examData;
   let domainData;
+  let studyData;
   try {
-    [examData, domainData] = await Promise.all([
+    [examData, domainData, studyData] = await Promise.all([
       fetchJson('../data/exam.json'),
-      fetchJson(`../data/domains/domain-${domainId}.json`)
+      fetchJson(`../data/domains/domain-${domainId}.json`),
+      fetchOptionalJson(`../data/study/domain-${domainId}-cards.json`)
     ]);
   } catch (err) {
     console.error(err);
@@ -300,6 +365,14 @@ async function initDomainPage() {
   renderPagination(domainId, examData);
 
   const playlistId = examData?.videoCourse?.playlistId || DEFAULT_PLAYLIST_ID;
+  const studyObjectives =
+    studyData?.objectives && typeof studyData.objectives === 'object'
+      ? studyData.objectives
+      : {};
+
+  function getStudyCard(objId) {
+    return studyObjectives[String(objId)] || null;
+  }
 
   const objectives = Array.isArray(domainData?.objectives)
     ? domainData.objectives
@@ -308,6 +381,10 @@ async function initDomainPage() {
     (sum, obj) => sum + (Array.isArray(obj.videos) ? obj.videos.length : 0),
     0
   );
+  const totalDomainFlashcards = objectives.reduce((sum, obj) => {
+    const cards = getStudyCard(obj.id)?.flashcards;
+    return sum + (Array.isArray(cards) ? cards.length : 0);
+  }, 0);
 
   const listEl = document.getElementById('objectives-list');
   const filterInput = document.getElementById('topic-filter');
@@ -323,8 +400,51 @@ async function initDomainPage() {
     query: '',
     statusFilter: 'all',
     expandedIds: new Set(),
-    notesCache: new Map()
+    notesCache: new Map(),
+    activeTabs: new Map(),
+    deckState: new Map(),
+    hideAcronymDefs: new Map(),
+    revealedAcronyms: new Map()
   };
+
+  function getDeckState(objId, cardCount) {
+    const existing = state.deckState.get(objId);
+    if (
+      existing &&
+      Array.isArray(existing.order) &&
+      existing.order.length === cardCount
+    ) {
+      if (existing.cursor < 0 || existing.cursor >= cardCount) {
+        existing.cursor = 0;
+      }
+      return existing;
+    }
+    const fresh = {
+      order: Array.from({ length: cardCount }, (_, idx) => idx),
+      cursor: 0,
+      flipped: false,
+      showAll: false
+    };
+    state.deckState.set(objId, fresh);
+    return fresh;
+  }
+
+  function shuffleArray(arr) {
+    for (let i = arr.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  function getRevealedSet(objId) {
+    let set = state.revealedAcronyms.get(objId);
+    if (!set) {
+      set = new Set();
+      state.revealedAcronyms.set(objId, set);
+    }
+    return set;
+  }
 
   function updateDomainProgressBar() {
     const progress = loadProgress();
@@ -336,11 +456,20 @@ async function initDomainPage() {
       progressFillEl.style.width = `${stats.percent}%`;
     }
     if (objStatEl) {
-      const baseText = `${stats.completedObjectives} / ${stats.totalObjectives} objectives complete`;
-      objStatEl.textContent =
-        totalDomainVideos > 0
-          ? `${baseText} · ${totalDomainVideos} ${totalDomainVideos === 1 ? 'video' : 'videos'}`
-          : baseText;
+      const parts = [
+        `${stats.completedObjectives} / ${stats.totalObjectives} objectives complete`
+      ];
+      if (totalDomainFlashcards > 0) {
+        parts.push(
+          `${totalDomainFlashcards} ${totalDomainFlashcards === 1 ? 'flashcard' : 'flashcards'}`
+        );
+      }
+      if (totalDomainVideos > 0) {
+        parts.push(
+          `${totalDomainVideos} ${totalDomainVideos === 1 ? 'video' : 'videos'}`
+        );
+      }
+      objStatEl.textContent = parts.join(' · ');
     }
   }
 
@@ -362,18 +491,7 @@ async function initDomainPage() {
   }
 
   async function ensureNotesLoaded(objective, notesContainer) {
-    if (!notesContainer) return;
-
-    if (!objective.hasNotes) {
-      const targetPath =
-        objective.notesFile || `content/domain-${domainId}/${objective.id}.md`;
-      notesContainer.innerHTML = `
-        <p class="notes-placeholder">
-          Study notes not added yet — future Markdown file: <code>${targetPath}</code>
-        </p>
-      `;
-      return;
-    }
+    if (!notesContainer || !objective.hasNotes) return;
 
     if (state.notesCache.has(objective.id)) {
       notesContainer.innerHTML = `<div class="notes-prose">${state.notesCache.get(objective.id)}</div>`;
@@ -409,7 +527,9 @@ async function initDomainPage() {
     if (expanded) {
       state.expandedIds.add(objId);
       const notesContainer = panel.querySelector('.objective-notes');
-      ensureNotesLoaded(objective, notesContainer);
+      if (notesContainer) {
+        ensureNotesLoaded(objective, notesContainer);
+      }
     } else {
       state.expandedIds.delete(objId);
     }
@@ -425,7 +545,7 @@ async function initDomainPage() {
       if (state.statusFilter === 'remaining' && stats.status === 'complete') {
         return false;
       }
-      if (!objectiveMatchesQuery(obj, state.query)) {
+      if (!objectiveMatchesQuery(obj, getStudyCard(obj.id), state.query)) {
         return false;
       }
       return true;
@@ -444,6 +564,399 @@ async function initDomainPage() {
       state.expandedIds.has(String(obj.id))
     );
     toggleAllBtn.textContent = allExpanded ? 'Collapse all' : 'Expand all';
+  }
+
+  function buildTopicsTabPanel(article, obj) {
+    const currentProgress = loadProgress();
+    const topicList = document.createElement('ul');
+    topicList.className = 'topic-list';
+
+    const topics = Array.isArray(obj.topics) ? obj.topics : [];
+    for (const topic of topics) {
+      const topicId = String(topic.id);
+      const li = document.createElement('li');
+      li.className = 'topic-row';
+
+      const checkRow = document.createElement('div');
+      checkRow.className = 'topic-check-row';
+
+      const topicCheckbox = document.createElement('input');
+      topicCheckbox.type = 'checkbox';
+      topicCheckbox.className = 'topic-checkbox';
+      topicCheckbox.id = `topic-check-${topicId}`;
+      topicCheckbox.checked = currentProgress[topicId] === true;
+
+      const topicLabel = document.createElement('label');
+      topicLabel.className = 'topic-label';
+      topicLabel.setAttribute('for', `topic-check-${topicId}`);
+      appendHighlightedText(topicLabel, getTopicLabel(topic), state.query);
+
+      checkRow.appendChild(topicCheckbox);
+      checkRow.appendChild(topicLabel);
+      li.appendChild(checkRow);
+
+      const subTree = buildSubtopicTree(getSubItems(topic), state.query);
+      if (subTree) {
+        li.appendChild(subTree);
+      }
+
+      topicCheckbox.addEventListener('change', () => {
+        const updated = setTopicChecked(topicId, topicCheckbox.checked);
+        updateObjectiveHeaderVisuals(article, obj, updated);
+        updateDomainProgressBar();
+      });
+
+      topicList.appendChild(li);
+    }
+
+    return topicList;
+  }
+
+  function buildSummaryTabPanel(obj, studyCard, rerenderTabPanel) {
+    const objId = String(obj.id);
+    const wrap = document.createElement('div');
+    wrap.className = 'study-summary-panel';
+
+    if (studyCard) {
+      if (studyCard.summary) {
+        const lead = document.createElement('p');
+        lead.className = 'study-summary-lead';
+        appendHighlightedText(lead, studyCard.summary, state.query);
+        wrap.appendChild(lead);
+      }
+
+      const takeaways = Array.isArray(studyCard.keyTakeaways)
+        ? studyCard.keyTakeaways
+        : [];
+      if (takeaways.length > 0) {
+        const takeawaysSection = document.createElement('div');
+        const heading = document.createElement('h4');
+        heading.className = 'study-section-heading';
+        heading.textContent = 'Key Concepts to Know';
+        takeawaysSection.appendChild(heading);
+
+        const ul = document.createElement('ul');
+        ul.className = 'study-takeaways';
+        for (const point of takeaways) {
+          const li = document.createElement('li');
+          appendHighlightedText(li, point, state.query);
+          ul.appendChild(li);
+        }
+        takeawaysSection.appendChild(ul);
+        wrap.appendChild(takeawaysSection);
+      }
+
+      if (studyCard.examTip) {
+        const tipBox = document.createElement('div');
+        tipBox.className = 'study-exam-tip';
+
+        const tipLabel = document.createElement('span');
+        tipLabel.className = 'study-exam-tip-label';
+        tipLabel.textContent = 'Exam Tip';
+
+        const tipText = document.createElement('span');
+        appendHighlightedText(tipText, studyCard.examTip, state.query);
+
+        tipBox.appendChild(tipLabel);
+        tipBox.appendChild(tipText);
+        wrap.appendChild(tipBox);
+      }
+
+      const acronyms = Array.isArray(studyCard.acronyms)
+        ? studyCard.acronyms
+        : [];
+      if (acronyms.length > 0) {
+        const hideDefs = state.hideAcronymDefs.get(objId) === true;
+        const revealedSet = getRevealedSet(objId);
+
+        const acrSection = document.createElement('div');
+        const acrHeader = document.createElement('div');
+        acrHeader.className = 'acronym-header';
+
+        const acrHeading = document.createElement('h4');
+        acrHeading.className = 'study-section-heading';
+        acrHeading.textContent = `Key Acronyms (${acronyms.length})`;
+
+        const quizBtn = document.createElement('button');
+        quizBtn.type = 'button';
+        quizBtn.className = 'acronym-quiz-btn';
+        quizBtn.setAttribute('aria-pressed', String(hideDefs));
+        quizBtn.textContent = hideDefs ? 'Show definitions' : 'Hide definitions';
+        quizBtn.addEventListener('click', () => {
+          const nextHide = !hideDefs;
+          state.hideAcronymDefs.set(objId, nextHide);
+          revealedSet.clear();
+          rerenderTabPanel('.acronym-quiz-btn');
+        });
+
+        acrHeader.appendChild(acrHeading);
+        acrHeader.appendChild(quizBtn);
+        acrSection.appendChild(acrHeader);
+
+        const acrList = document.createElement('ul');
+        acrList.className = 'acronym-list';
+
+        for (const acr of acronyms) {
+          const termText = String(acr?.term || '');
+          const expansionText = String(acr?.expansion || '');
+          const noteText = String(acr?.note || '');
+          const isMasked = hideDefs && !revealedSet.has(termText);
+
+          const row = document.createElement('li');
+          row.className = 'acronym-row';
+          if (isMasked) {
+            row.classList.add('is-masked');
+          }
+
+          const termEl = document.createElement('span');
+          termEl.className = 'acronym-term';
+          appendHighlightedText(termEl, termText, state.query);
+
+          const defEl = document.createElement('div');
+          defEl.className = 'acronym-def';
+
+          const defTextEl = document.createElement('span');
+          defTextEl.className = 'acronym-def-text';
+
+          if (expansionText) {
+            const strong = document.createElement('strong');
+            appendHighlightedText(strong, expansionText, state.query);
+            defTextEl.appendChild(strong);
+          }
+          if (noteText) {
+            if (expansionText) {
+              defTextEl.appendChild(document.createTextNode(' — '));
+            }
+            appendHighlightedText(defTextEl, noteText, state.query);
+          }
+
+          defEl.appendChild(defTextEl);
+
+          if (isMasked) {
+            const peekBtn = document.createElement('button');
+            peekBtn.type = 'button';
+            peekBtn.className = 'acronym-peek-hint';
+            peekBtn.textContent = 'Click to reveal';
+            peekBtn.setAttribute(
+              'aria-label',
+              `Reveal definition for ${termText}`
+            );
+
+            const revealThis = () => {
+              revealedSet.add(termText);
+              rerenderTabPanel();
+            };
+
+            peekBtn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              revealThis();
+            });
+            row.addEventListener('click', revealThis);
+            defEl.appendChild(peekBtn);
+          }
+
+          row.appendChild(termEl);
+          row.appendChild(defEl);
+          acrList.appendChild(row);
+        }
+
+        acrSection.appendChild(acrList);
+        wrap.appendChild(acrSection);
+      }
+    } else {
+      const emptyMsg = document.createElement('p');
+      emptyMsg.className = 'study-empty-msg';
+      emptyMsg.textContent =
+        'No concept summary or acronym study card is available for this objective yet.';
+      wrap.appendChild(emptyMsg);
+    }
+
+    if (obj.hasNotes === true) {
+      const notesDiv = document.createElement('div');
+      notesDiv.className = 'objective-notes';
+      wrap.appendChild(notesDiv);
+      ensureNotesLoaded(obj, notesDiv);
+    } else {
+      const targetPath =
+        obj.notesFile || `content/domain-${domainId}/${objId}.md`;
+      const hint = document.createElement('p');
+      hint.className = 'study-notes-hint';
+      hint.innerHTML = `Custom Markdown notes: <code>${targetPath}</code>`;
+      wrap.appendChild(hint);
+    }
+
+    return wrap;
+  }
+
+  function buildFlashcardsTabPanel(obj, studyCard, rerenderTabPanel) {
+    const objId = String(obj.id);
+    const flashcards = Array.isArray(studyCard?.flashcards)
+      ? studyCard.flashcards
+      : [];
+
+    if (flashcards.length === 0) {
+      const emptyMsg = document.createElement('p');
+      emptyMsg.className = 'study-empty-msg';
+      emptyMsg.textContent = 'No flashcards available for this objective yet.';
+      return emptyMsg;
+    }
+
+    const deck = getDeckState(objId, flashcards.length);
+    const container = document.createElement('div');
+    container.className = 'flashcard-deck';
+
+    // Top toolbar
+    const toolbar = document.createElement('div');
+    toolbar.className = 'flashcard-toolbar';
+
+    const counter = document.createElement('span');
+    counter.className = 'flashcard-counter';
+    counter.textContent = deck.showAll
+      ? `${deck.order.length} ${deck.order.length === 1 ? 'card' : 'cards'}`
+      : `Card ${deck.cursor + 1} of ${deck.order.length}`;
+
+    const actions = document.createElement('div');
+    actions.className = 'flashcard-toolbar-actions';
+
+    const shuffleBtn = document.createElement('button');
+    shuffleBtn.type = 'button';
+    shuffleBtn.className = 'flashcard-action-btn flashcard-shuffle-btn';
+    shuffleBtn.textContent = 'Shuffle';
+    shuffleBtn.addEventListener('click', () => {
+      shuffleArray(deck.order);
+      deck.cursor = 0;
+      deck.flipped = false;
+      rerenderTabPanel('.flashcard-shuffle-btn');
+    });
+
+    const showAllBtn = document.createElement('button');
+    showAllBtn.type = 'button';
+    showAllBtn.className = 'flashcard-action-btn flashcard-showall-btn';
+    showAllBtn.setAttribute('aria-pressed', String(deck.showAll));
+    showAllBtn.textContent = deck.showAll ? 'Deck view' : 'Show all';
+    showAllBtn.addEventListener('click', () => {
+      deck.showAll = !deck.showAll;
+      rerenderTabPanel('.flashcard-showall-btn');
+    });
+
+    actions.appendChild(shuffleBtn);
+    actions.appendChild(showAllBtn);
+    toolbar.appendChild(counter);
+    toolbar.appendChild(actions);
+    container.appendChild(toolbar);
+
+    if (!deck.showAll) {
+      const card = flashcards[deck.order[deck.cursor]] || { front: '', back: '' };
+
+      const cardBtn = document.createElement('button');
+      cardBtn.type = 'button';
+      cardBtn.className = `flashcard ${deck.flipped ? 'is-flipped' : ''}`;
+      cardBtn.setAttribute('aria-pressed', String(deck.flipped));
+
+      const topRow = document.createElement('span');
+      topRow.className = 'flashcard-top';
+
+      const faceLabel = document.createElement('span');
+      faceLabel.className = 'flashcard-face-label';
+      faceLabel.textContent = deck.flipped ? 'ANSWER' : 'QUESTION';
+
+      const hint = document.createElement('span');
+      hint.className = 'flashcard-hint';
+      hint.textContent = 'Click or press Space to flip';
+
+      topRow.appendChild(faceLabel);
+      topRow.appendChild(hint);
+
+      const body = document.createElement('span');
+      body.className = 'flashcard-body';
+      appendHighlightedText(
+        body,
+        deck.flipped ? card.back : card.front,
+        state.query
+      );
+
+      cardBtn.appendChild(topRow);
+      cardBtn.appendChild(body);
+      cardBtn.addEventListener('click', () => {
+        deck.flipped = !deck.flipped;
+        rerenderTabPanel('.flashcard');
+      });
+      container.appendChild(cardBtn);
+
+      const controls = document.createElement('div');
+      controls.className = 'flashcard-controls';
+
+      const prevBtn = document.createElement('button');
+      prevBtn.type = 'button';
+      prevBtn.className = 'flashcard-nav-btn flashcard-prev-btn';
+      prevBtn.textContent = '← Previous';
+      prevBtn.addEventListener('click', () => {
+        deck.cursor = (deck.cursor - 1 + deck.order.length) % deck.order.length;
+        deck.flipped = false;
+        rerenderTabPanel('.flashcard-prev-btn');
+      });
+
+      const flipBtn = document.createElement('button');
+      flipBtn.type = 'button';
+      flipBtn.className = 'flashcard-nav-btn flashcard-nav-btn--flip';
+      flipBtn.textContent = 'Flip card';
+      flipBtn.addEventListener('click', () => {
+        deck.flipped = !deck.flipped;
+        rerenderTabPanel('.flashcard-nav-btn--flip');
+      });
+
+      const nextBtn = document.createElement('button');
+      nextBtn.type = 'button';
+      nextBtn.className = 'flashcard-nav-btn flashcard-next-btn';
+      nextBtn.textContent = 'Next →';
+      nextBtn.addEventListener('click', () => {
+        deck.cursor = (deck.cursor + 1) % deck.order.length;
+        deck.flipped = false;
+        rerenderTabPanel('.flashcard-next-btn');
+      });
+
+      controls.appendChild(prevBtn);
+      controls.appendChild(flipBtn);
+      controls.appendChild(nextBtn);
+      container.appendChild(controls);
+    } else {
+      const list = document.createElement('ul');
+      list.className = 'flashcard-all-list';
+
+      deck.order.forEach((cardIndex, pos) => {
+        const card = flashcards[cardIndex] || { front: '', back: '' };
+        const li = document.createElement('li');
+        li.className = 'flashcard-all-item';
+
+        const qRow = document.createElement('div');
+        qRow.className = 'flashcard-all-q';
+        const qTag = document.createElement('span');
+        qTag.className = 'flashcard-all-tag';
+        qTag.textContent = `Q${pos + 1}`;
+        const qText = document.createElement('span');
+        appendHighlightedText(qText, card.front || '', state.query);
+        qRow.appendChild(qTag);
+        qRow.appendChild(qText);
+
+        const aRow = document.createElement('div');
+        aRow.className = 'flashcard-all-a';
+        const aTag = document.createElement('span');
+        aTag.className = 'flashcard-all-tag';
+        aTag.textContent = 'A';
+        const aText = document.createElement('span');
+        appendHighlightedText(aText, card.back || '', state.query);
+        aRow.appendChild(aTag);
+        aRow.appendChild(aText);
+
+        li.appendChild(qRow);
+        li.appendChild(aRow);
+        list.appendChild(li);
+      });
+
+      container.appendChild(list);
+    }
+
+    return container;
   }
 
   function buildObjectiveVideosSection(obj) {
@@ -554,7 +1067,183 @@ async function initDomainPage() {
     return section;
   }
 
-  function renderObjectives() {
+  function renderObjectiveWorkspace(panel, article, obj, studyCard, autoSwitchOnSearch) {
+    const objId = String(obj.id);
+    const domIdSuffix = objId.replace(/\./g, '-');
+    const hasQuery = state.query.trim().length > 0;
+    const tabMatches = getTabMatches(obj, studyCard, state.query);
+
+    const topics = Array.isArray(obj.topics) ? obj.topics : [];
+    const acronyms = Array.isArray(studyCard?.acronyms) ? studyCard.acronyms : [];
+    const flashcards = Array.isArray(studyCard?.flashcards)
+      ? studyCard.flashcards
+      : [];
+    const videos = Array.isArray(obj.videos) ? obj.videos : [];
+    const hasVideoNote = Boolean(obj.videoNote);
+
+    const tabOrder = ['topics', 'summary', 'flashcards', 'videos'];
+    let activeTab = state.activeTabs.get(objId) || 'topics';
+    if (!tabOrder.includes(activeTab)) {
+      activeTab = 'topics';
+    }
+
+    if (autoSwitchOnSearch && hasQuery && !tabMatches[activeTab]) {
+      const firstMatch = tabOrder.find((key) => tabMatches[key]);
+      if (firstMatch) {
+        activeTab = firstMatch;
+        state.activeTabs.set(objId, firstMatch);
+      }
+    }
+
+    panel.innerHTML = '';
+
+    const tablist = document.createElement('div');
+    tablist.className = 'obj-tabs';
+    tablist.setAttribute('role', 'tablist');
+    tablist.setAttribute('aria-label', `Study sections for objective ${objId}`);
+
+    const tabDefs = [
+      {
+        key: 'topics',
+        label: `Topics (${topics.length})`,
+        badge: null
+      },
+      {
+        key: 'summary',
+        label: 'Summary & Acronyms',
+        badge: acronyms.length > 0 ? String(acronyms.length) : null
+      },
+      {
+        key: 'flashcards',
+        label: `Flashcards (${flashcards.length})`,
+        badge: null
+      },
+      {
+        key: 'videos',
+        label:
+          videos.length === 0 && hasVideoNote
+            ? 'Videos'
+            : `Videos (${videos.length})`,
+        badge: null
+      }
+    ];
+
+    const tabPanel = document.createElement('div');
+    tabPanel.className = 'obj-tabpanel';
+    tabPanel.setAttribute('role', 'tabpanel');
+    tabPanel.id = `tabpanel-${domIdSuffix}`;
+
+    function renderActiveTabContent(focusSelector) {
+      const currentTab = state.activeTabs.get(objId) || activeTab;
+      tabPanel.setAttribute('aria-labelledby', `tab-${domIdSuffix}-${currentTab}`);
+      tabPanel.innerHTML = '';
+
+      if (currentTab === 'topics') {
+        tabPanel.appendChild(buildTopicsTabPanel(article, obj));
+      } else if (currentTab === 'summary') {
+        tabPanel.appendChild(
+          buildSummaryTabPanel(obj, studyCard, (sel) => renderActiveTabContent(sel))
+        );
+      } else if (currentTab === 'flashcards') {
+        tabPanel.appendChild(
+          buildFlashcardsTabPanel(obj, studyCard, (sel) => renderActiveTabContent(sel))
+        );
+      } else if (currentTab === 'videos') {
+        const videosSection = buildObjectiveVideosSection(obj);
+        if (videosSection) {
+          tabPanel.appendChild(videosSection);
+        } else {
+          const emptyVideos = document.createElement('p');
+          emptyVideos.className = 'study-empty-msg';
+          emptyVideos.textContent = 'No mapped video lessons for this objective.';
+          tabPanel.appendChild(emptyVideos);
+        }
+      }
+
+      if (focusSelector) {
+        const target = tabPanel.querySelector(focusSelector);
+        if (target && typeof target.focus === 'function') {
+          target.focus();
+        }
+      }
+    }
+
+    function activateTab(nextKey, focusTabButton) {
+      state.activeTabs.set(objId, nextKey);
+      const buttons = tablist.querySelectorAll('[role="tab"]');
+      for (const btn of buttons) {
+        const selected = btn.dataset.tab === nextKey;
+        btn.classList.toggle('is-active', selected);
+        btn.setAttribute('aria-selected', String(selected));
+        btn.setAttribute('tabindex', selected ? '0' : '-1');
+        if (selected && focusTabButton) {
+          btn.focus();
+        }
+      }
+      renderActiveTabContent();
+    }
+
+    tabDefs.forEach((def, index) => {
+      const isActive = def.key === activeTab;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.role = 'tab';
+      btn.className = 'obj-tab';
+      btn.id = `tab-${domIdSuffix}-${def.key}`;
+      btn.dataset.tab = def.key;
+      btn.setAttribute('aria-selected', String(isActive));
+      btn.setAttribute('aria-controls', tabPanel.id);
+      btn.setAttribute('tabindex', isActive ? '0' : '-1');
+
+      if (isActive) {
+        btn.classList.add('is-active');
+      }
+      if (hasQuery && tabMatches[def.key]) {
+        btn.classList.add('has-search-hit');
+      }
+
+      const labelSpan = document.createElement('span');
+      labelSpan.textContent = def.label;
+      btn.appendChild(labelSpan);
+
+      if (def.badge !== null) {
+        const badgeSpan = document.createElement('span');
+        badgeSpan.className = 'obj-tab-badge';
+        badgeSpan.textContent = def.badge;
+        btn.appendChild(badgeSpan);
+      }
+
+      btn.addEventListener('click', () => {
+        activateTab(def.key, false);
+      });
+
+      btn.addEventListener('keydown', (e) => {
+        let nextIndex = null;
+        if (e.key === 'ArrowRight') {
+          nextIndex = (index + 1) % tabDefs.length;
+        } else if (e.key === 'ArrowLeft') {
+          nextIndex = (index - 1 + tabDefs.length) % tabDefs.length;
+        } else if (e.key === 'Home') {
+          nextIndex = 0;
+        } else if (e.key === 'End') {
+          nextIndex = tabDefs.length - 1;
+        }
+        if (nextIndex !== null) {
+          e.preventDefault();
+          activateTab(tabDefs[nextIndex].key, true);
+        }
+      });
+
+      tablist.appendChild(btn);
+    });
+
+    state.activeTabs.set(objId, activeTab);
+    panel.appendChild(tablist);
+    panel.appendChild(tabPanel);
+    renderActiveTabContent();
+  }
+
+  function renderObjectives(autoSwitchOnSearch = true) {
     if (!listEl) return;
     const progress = loadProgress();
     const visibleObjectives = getFilteredObjectives();
@@ -581,7 +1270,7 @@ async function initDomainPage() {
             btn.classList.toggle('is-active', active);
             btn.setAttribute('aria-pressed', String(active));
           }
-          renderObjectives();
+          renderObjectives(false);
         });
       }
       updateToggleAllButton([]);
@@ -591,6 +1280,7 @@ async function initDomainPage() {
     for (const obj of visibleObjectives) {
       const objId = String(obj.id);
       const domIdSuffix = objId.replace(/\./g, '-');
+      const studyCard = getStudyCard(objId);
       const isExpanded = hasQuery || state.expandedIds.has(objId);
       if (isExpanded) {
         state.expandedIds.add(objId);
@@ -640,6 +1330,16 @@ async function initDomainPage() {
       const rightGroup = document.createElement('span');
       rightGroup.className = 'objective-right';
 
+      const flashcards = Array.isArray(studyCard?.flashcards)
+        ? studyCard.flashcards
+        : [];
+      if (flashcards.length > 0) {
+        const cardsPill = document.createElement('span');
+        cardsPill.className = 'cards-count-pill';
+        cardsPill.innerHTML = `${CARDS_ICON_SVG}<span>${flashcards.length} ${flashcards.length === 1 ? 'card' : 'cards'}</span>`;
+        rightGroup.appendChild(cardsPill);
+      }
+
       const videos = Array.isArray(obj.videos) ? obj.videos : [];
       if (videos.length > 0) {
         const videoPill = document.createElement('span');
@@ -660,68 +1360,19 @@ async function initDomainPage() {
       header.appendChild(toggleBtn);
       article.appendChild(header);
 
-      // Collapsible panel
+      // Collapsible panel with 4-tab study workspace
       const panel = document.createElement('div');
       panel.className = 'objective-panel';
       panel.id = `obj-panel-${objId}`;
       panel.hidden = !isExpanded;
 
-      const topicList = document.createElement('ul');
-      topicList.className = 'topic-list';
-
-      const topics = Array.isArray(obj.topics) ? obj.topics : [];
-      for (const topic of topics) {
-        const topicId = String(topic.id);
-        const li = document.createElement('li');
-        li.className = 'topic-row';
-
-        const checkRow = document.createElement('div');
-        checkRow.className = 'topic-check-row';
-
-        const topicCheckbox = document.createElement('input');
-        topicCheckbox.type = 'checkbox';
-        topicCheckbox.className = 'topic-checkbox';
-        topicCheckbox.id = `topic-check-${topicId}`;
-        topicCheckbox.checked = progress[topicId] === true;
-
-        const topicLabel = document.createElement('label');
-        topicLabel.className = 'topic-label';
-        topicLabel.setAttribute('for', `topic-check-${topicId}`);
-        appendHighlightedText(topicLabel, getTopicLabel(topic), state.query);
-
-        checkRow.appendChild(topicCheckbox);
-        checkRow.appendChild(topicLabel);
-        li.appendChild(checkRow);
-
-        const subTree = buildSubtopicTree(getSubItems(topic), state.query);
-        if (subTree) {
-          li.appendChild(subTree);
-        }
-
-        topicCheckbox.addEventListener('change', () => {
-          const updated = setTopicChecked(topicId, topicCheckbox.checked);
-          updateObjectiveHeaderVisuals(article, obj, updated);
-          updateDomainProgressBar();
-        });
-
-        topicList.appendChild(li);
-      }
-
-      panel.appendChild(topicList);
-
-      const videosSection = buildObjectiveVideosSection(obj);
-      if (videosSection) {
-        panel.appendChild(videosSection);
-      }
-
-      // Notes container
-      const notesDiv = document.createElement('div');
-      notesDiv.className = 'objective-notes';
-      panel.appendChild(notesDiv);
-
-      if (isExpanded) {
-        ensureNotesLoaded(obj, notesDiv);
-      }
+      renderObjectiveWorkspace(
+        panel,
+        article,
+        obj,
+        studyCard,
+        autoSwitchOnSearch
+      );
 
       article.appendChild(panel);
 
@@ -768,7 +1419,7 @@ async function initDomainPage() {
 
     if (!targetObj) return;
     state.expandedIds.add(String(targetObj.id));
-    renderObjectives();
+    renderObjectives(false);
     const targetEl = document.getElementById(
       `obj-${String(targetObj.id).replace(/\./g, '-')}`
     );
@@ -781,7 +1432,7 @@ async function initDomainPage() {
   if (filterInput) {
     filterInput.addEventListener('input', () => {
       state.query = filterInput.value;
-      renderObjectives();
+      renderObjectives(true);
     });
   }
 
@@ -794,7 +1445,7 @@ async function initDomainPage() {
         b.classList.toggle('is-active', active);
         b.setAttribute('aria-pressed', String(active));
       }
-      renderObjectives();
+      renderObjectives(false);
     });
   }
 
@@ -815,22 +1466,22 @@ async function initDomainPage() {
           state.expandedIds.add(String(obj.id));
         }
       }
-      renderObjectives();
+      renderObjectives(false);
     });
   }
 
   updateDomainProgressBar();
-  renderObjectives();
+  renderObjectives(true);
   expandHashTarget();
 
   window.addEventListener('hashchange', expandHashTarget);
   window.addEventListener('pageshow', () => {
     updateDomainProgressBar();
-    renderObjectives();
+    renderObjectives(false);
   });
   window.addEventListener('storage', () => {
     updateDomainProgressBar();
-    renderObjectives();
+    renderObjectives(false);
   });
 }
 

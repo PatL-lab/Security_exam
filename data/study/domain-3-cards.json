@@ -1,0 +1,275 @@
+{
+  "domainId": "3",
+  "objectives": {
+    "3.1": {
+      "summary": "Evaluates the security trade-offs across cloud, on-premises, OT, segmented, and microservice architectures, along with the technical and business factors driving model selection.",
+      "keyTakeaways": [
+        "Cloud deployment models (public, private, community, hybrid) and multicloud shift operational responsibility while introducing shared-responsibility boundaries and vendor-specific misconfigurations.",
+        "Serverless (FaaS) and microservices reduce OS patching overhead and isolate faults, but expand API surfaces and require strict per-function IAM and secrets management.",
+        "Infrastructure as Code (IaC) enforces repeatable, version-controlled provisioning and drift detection, though hardcoded credentials or flawed templates scale vulnerabilities across every deployed instance.",
+        "Operational Technology (OT/ICS/SCADA) prioritizes safety and continuous availability over rapid patching, making physical segmentation or air-gapped networks essential against IT-borne threats.",
+        "Technical and business drivers—including data sovereignty, classification, resilience, ease of recovery, proprietary vs. open-source support, cost, and power/environmental needs—dictate where workloads can legally and reliably run."
+      ],
+      "examTip": "Air-gapped vs. logical vs. physical segmentation: Logical segmentation (VLANs, ACLs, SDN) separates traffic over shared hardware, physical segmentation uses dedicated cabling and switches, and an air-gapped network has zero network connectivity to untrusted networks—choose air-gapped for ultra-sensitive OT/ICS or classified environments, though removable media can still bridge the gap.",
+      "acronyms": [
+        {
+          "term": "IaC",
+          "expansion": "Infrastructure as Code",
+          "note": "Defines and provisions servers, networks, and cloud resources through machine-readable templates rather than manual configuration."
+        },
+        {
+          "term": "OT",
+          "expansion": "Operational Technology",
+          "note": "Hardware and software systems that monitor and control physical industrial equipment, prioritizing availability and safety."
+        },
+        {
+          "term": "ICS",
+          "expansion": "Industrial Control Systems",
+          "note": "Umbrella term for control systems used in critical infrastructure and manufacturing that often rely on network isolation for protection."
+        },
+        {
+          "term": "SCADA",
+          "expansion": "Supervisory Control and Data Acquisition",
+          "note": "Distributed ICS architecture used to monitor and control large-scale utilities, pipelines, and power grids across wide geographic areas."
+        },
+        {
+          "term": "FaaS",
+          "expansion": "Function as a Service",
+          "note": "Serverless cloud execution model that runs event-driven code without managing underlying servers, shifting OS maintenance to the provider."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "A cloud engineering team replaces manual console setups with declarative templates, but a single template accidentally leaves an object storage bucket publicly readable across 40 environments. What architectural risk does this illustrate?",
+          "back": "An Infrastructure as Code (IaC) misconfiguration—IaC provides consistency and speed, but any insecure default or hardcoded secret in a template propagates at scale."
+        },
+        {
+          "front": "Why is an air-gapped or physically segmented network preferred over standard patching for legacy OT/SCADA controllers?",
+          "back": "OT/ICS environments prioritize uptime, real-time determinism, and physical safety; patching can break proprietary software or require unacceptable downtime, so isolation limits exposure."
+        },
+        {
+          "front": "How do microservices and serverless architectures differ in responsibility and attack surface compared to monolithic on-premises apps?",
+          "back": "They abstract OS management and isolate components, reducing blast radius, but increase reliance on API gateways, service-to-service authentication, and ephemeral dependency scanning."
+        },
+        {
+          "front": "A European healthcare provider must store patient records strictly within EU borders while bursting non-sensitive compute workloads to a public cloud. Which business consideration and deployment model apply?",
+          "back": "Data sovereignty governs where the regulated data can reside, and a hybrid cloud model keeps sensitive records on-premises (or in-region private cloud) while using public cloud for elastic compute."
+        },
+        {
+          "front": "What is the key security difference between logical segmentation and physical segmentation?",
+          "back": "Logical segmentation isolates traffic in software on shared hardware (VLANs, VRFs, firewalls), whereas physical segmentation uses separate physical devices and cabling so a hypervisor or switch compromise cannot bridge zones."
+        }
+      ]
+    },
+    "3.2": {
+      "summary": "Tests how to design and operate secure infrastructure using security zones, Zero Trust Architecture, encrypted communications, managed service identities, and appropriate failure modes.",
+      "keyTakeaways": [
+        "Strategic device placement across security zones (DMZ, internal, restricted), attack surface reduction, and vendor/control diversity prevent single points of compromise from exposing core assets.",
+        "Zero Trust Architecture (ZTA) replaces implicit network trust with continuous verification of user identity, device health/inventory, and explicit per-application access control.",
+        "Secure remote access combines VPNs, tunneling, least-privilege access, Security Service Edge (SSE), end-to-end encrypted messaging, secure file transfers, and isolated out-of-band (OOB) management.",
+        "Identity hygiene relies on Group Managed Service Accounts (gMSAs) for automated password rotation, least-privilege service accounts, and periodic reviews to eliminate privilege creep.",
+        "Security appliances must be configured for the right failure mode—fail-closed to block traffic when confidentiality/integrity is paramount, or fail-open when availability/life safety takes precedence."
+      ],
+      "examTip": "Fail-open vs. fail-closed: Firewalls and authentication gateways almost always fail-closed (deny all access on failure) to prevent unauthorized entry, whereas inline IPS/monitoring sensors on critical availability or life-safety networks may fail-open so traffic keeps flowing during a device crash.",
+      "acronyms": [
+        {
+          "term": "VPN",
+          "expansion": "Virtual Private Network",
+          "note": "Creates an encrypted tunnel over untrusted networks to securely connect remote users or branch sites to internal resources."
+        },
+        {
+          "term": "SSE",
+          "expansion": "Security Service Edge",
+          "note": "Cloud-delivered security stack (SWG, CASB, ZTNA) that enforces web, cloud, and private-app access policies near the user."
+        },
+        {
+          "term": "SASE",
+          "expansion": "Secure Access Service Edge",
+          "note": "Converged cloud architecture combining SD-WAN networking with Security Service Edge (SSE) controls for distributed workforces."
+        },
+        {
+          "term": "gMSA",
+          "expansion": "Group Managed Service Account",
+          "note": "Active Directory domain account for services that automatically rotates complex passwords and supports multi-host clustering without manual intervention."
+        },
+        {
+          "term": "OOB",
+          "expansion": "Out-of-Band Management",
+          "note": "Dedicated, isolated administrative network or interface (such as iLO/iDRAC or serial console) used to manage infrastructure independently of production traffic."
+        },
+        {
+          "term": "ZTA",
+          "expansion": "Zero Trust Architecture",
+          "note": "Security model enforcing 'never trust, always verify' through identity, device posture, and least-privilege microsegmentation."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "A security team deploys an inline firewall between the corporate LAN and a database zone holding financial records. If the firewall hardware fails, which failure mode should be configured and why?",
+          "back": "Fail-closed (fail-deny), because protecting sensitive financial data requires blocking all traffic rather than allowing uninspected connections through a failed control."
+        },
+        {
+          "front": "How does Zero Trust Architecture (ZTA) treat a laptop that successfully authenticates over a corporate VPN?",
+          "back": "It still does not grant implicit network-wide trust; ZTA evaluates user identity, device health/inventory, and grants least-privilege access only to specific authorized applications."
+        },
+        {
+          "front": "During a severe DDoS attack that saturates the production LAN, administrators still need reliable console access to reboot core switches. Which architectural control enables this?",
+          "back": "Out-of-band (OOB) management, which uses a physically or logically separate management network/interface isolated from production data traffic."
+        },
+        {
+          "front": "An employee changes departments three times over four years and retains access to legacy HR shares, finance tools, and DevOps repositories. What identity risk has occurred and how is it prevented?",
+          "back": "Privilege creep; prevent it with automated role-change deprovisioning, least-privilege access reviews, and periodic recertification."
+        },
+        {
+          "front": "Why should a Windows multi-node application cluster use a Group Managed Service Account (gMSA) instead of a standard service account?",
+          "back": "A gMSA automatically rotates long, complex passwords across all authorized cluster hosts via Active Directory without service restarts or hardcoded credentials."
+        }
+      ]
+    },
+    "3.3": {
+      "summary": "Covers data types, states, classification levels, protection techniques, lifecycle stages, governance roles, and compliance requirements across endpoints and cloud locations.",
+      "keyTakeaways": [
+        "Data protection must address all three states—data at rest (storage encryption), data in transit (TLS/IPsec), and data in use (confidential computing/enclaves)—across both structured databases and unstructured files.",
+        "Classification schemes (public, sensitive, confidential, restricted, secret, top secret) and marking/labeling drive technical controls, DLP rules, geofencing, and retention policies.",
+        "Cryptographic and non-cryptographic protections serve distinct purposes: encryption provides reversibility with keys, hashing verifies integrity, masking hides fields in UI/logs, and tokenization replaces values using a secure vault.",
+        "Clear role separation prevents accountability gaps: data owners set classification and access rules, custodians/operators implement technical controls, stewards oversee quality/compliance, and controllers vs. subprocessors define legal privacy obligations.",
+        "Data handling spans the full lifecycle—creation, management, distribution, retention, and secure disposal—guided by compliance mandates for PII, PHI, PCI financial data, minor data, IP, and legal records."
+      ],
+      "examTip": "Tokenization vs. masking vs. encryption: Encryption transforms data mathematically using a key and can be decrypted anywhere with that key; tokenization replaces sensitive values (like PANs) with non-mathematical random tokens mapped in a central token vault (ideal for reducing PCI DSS scope); masking obscures characters (e.g., ****1234) for display or test environments and is typically one-way.",
+      "acronyms": [
+        {
+          "term": "PII",
+          "expansion": "Personally Identifiable Information",
+          "note": "Any data that can directly or indirectly identify an individual, such as Social Security numbers, addresses, or biometric records."
+        },
+        {
+          "term": "PHI",
+          "expansion": "Protected Health Information",
+          "note": "Individually identifiable health and medical billing data protected under healthcare regulations like HIPAA."
+        },
+        {
+          "term": "PCI DSS",
+          "expansion": "Payment Card Industry Data Security Standard",
+          "note": "Contractual security standard governing organizations that store, process, or transmit cardholder data."
+        },
+        {
+          "term": "GDPR",
+          "expansion": "General Data Protection Regulation",
+          "note": "EU privacy law regulating personal data processing, cross-border transfers, and data controller/processor responsibilities."
+        },
+        {
+          "term": "DLP",
+          "expansion": "Data Loss Prevention",
+          "note": "Controls that inspect data in motion, at rest, or in use to detect and block unauthorized exfiltration based on labels or content patterns."
+        },
+        {
+          "term": "DRM",
+          "expansion": "Digital Rights Management",
+          "note": "Access-control technologies that restrict copying, printing, forwarding, or expiration of proprietary documents and media."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "A retail payment gateway replaces 16-digit credit card numbers with random surrogate strings stored in a segregated vault so downstream analytics servers never touch real card numbers. What technique is this and why use it?",
+          "back": "Tokenization; it keeps real cardholder data out of downstream systems, drastically reducing PCI DSS audit scope."
+        },
+        {
+          "front": "What is the primary distinction between a Data Owner and a Data Custodian?",
+          "back": "The Data Owner (usually a business executive or senior manager) is accountable for classifying data and approving access, while the Data Custodian (IT/security admin) implements technical controls, backups, and permissions."
+        },
+        {
+          "front": "A support portal displays only the last four digits of a customer's taxpayer ID to call-center agents while the database keeps the full encrypted value. Which data protection method is shown on the screen?",
+          "back": "Data masking (dynamic masking), which obscures sensitive characters in the presentation layer without altering the underlying stored data."
+        },
+        {
+          "front": "How do organizations protect data in use, where traditional disk encryption and TLS do not apply?",
+          "back": "Through hardware-based confidential computing/secure enclaves (memory encryption), strict endpoint/process isolation, and homomorphic or enclave-restricted processing."
+        },
+        {
+          "front": "Which compliance control restricts an app from allowing downloads or logins outside approved country boundaries?",
+          "back": "Geofencing, which enforces data location and placement policies based on physical or IP-derived geographic boundaries."
+        }
+      ]
+    },
+    "3.4": {
+      "summary": "Focuses on building fault-tolerant, recoverable architectures through site selection, platform diversity, redundancy, immutable backups, recovery testing, and quantitative recovery metrics.",
+      "keyTakeaways": [
+        "Recovery sites balance cost against readiness: cold sites provide space/power only, warm sites have pre-installed hardware awaiting recent backups, and hot sites maintain live or near-live synchronized replicas for rapid cutover.",
+        "Platform diversity across vendors, hardware, and virtualization avoids correlated failures from single-vendor bugs or supply-chain compromises.",
+        "High availability and redundancy use load balancing, active-active/active-passive clustering, autoscaling, multicloud failover, and layered power protection (surge protectors, RPS, UPS for short bridging, generators for extended outages).",
+        "Effective backups require defined retention periods, appropriate scope, air-gapped or immutable (WORM) copies to resist ransomware, and regular restoration testing.",
+        "BCP/DRP validation relies on failover, simulation, and parallel processing tests, governed by capacity planning and metrics: MTBF, MTTR, RTO, and RPO."
+      ],
+      "examTip": "Hot vs. warm vs. cold site and recovery metrics: Choose a hot site when RTO/RPO are near zero, warm for moderate RTO at lower cost, and cold when days of downtime are tolerable. Remember RPO measures maximum acceptable data loss (back in time from failure), RTO measures maximum acceptable downtime (forward to restoration), MTTR measures average repair time, and MTBF measures average uptime between failures.",
+      "acronyms": [
+        {
+          "term": "UPS",
+          "expansion": "Uninterruptible Power Supply",
+          "note": "Battery backup that provides immediate clean power during outages to bridge to a generator or allow graceful shutdown."
+        },
+        {
+          "term": "RPS",
+          "expansion": "Redundant Power Supply",
+          "note": "Dual internal or external power supply units in critical servers or switches so a single PSU failure does not drop the device."
+        },
+        {
+          "term": "HA",
+          "expansion": "High Availability",
+          "note": "Architectural design eliminating single points of failure via clustering, load balancing, and automatic failover to maximize uptime."
+        },
+        {
+          "term": "DRP",
+          "expansion": "Disaster Recovery Plan",
+          "note": "Technical plan detailing steps to restore IT systems, networks, and data after a major disruption."
+        },
+        {
+          "term": "BCP",
+          "expansion": "Business Continuity Plan",
+          "note": "Organization-wide strategy for maintaining critical business operations during and after a severe disruption."
+        },
+        {
+          "term": "RTO",
+          "expansion": "Recovery Time Objective",
+          "note": "Maximum tolerable duration that a system or business process can remain offline after an incident."
+        },
+        {
+          "term": "RPO",
+          "expansion": "Recovery Point Objective",
+          "note": "Maximum tolerable amount of data loss measured in time (e.g., 15 minutes of transactions) dictating backup/replication frequency."
+        },
+        {
+          "term": "MTTR",
+          "expansion": "Mean Time to Repair",
+          "note": "Average time required to diagnose, repair, and restore a failed component to normal operation."
+        },
+        {
+          "term": "MTBF",
+          "expansion": "Mean Time Between Failures",
+          "note": "Average operational time a hardware or software component runs before experiencing a failure."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "A hospital requires its electronic health record system to lose no more than 5 minutes of patient data and be back online within 30 minutes of a regional data center failure. Which metrics and site type match?",
+          "back": "RPO = 5 minutes, RTO = 30 minutes; this requires a hot site with near-real-time data replication and live standby infrastructure."
+        },
+        {
+          "front": "During a DR exercise, the recovery team brings up the secondary site and runs real workloads alongside the primary site without taking production offline. Which testing method is this?",
+          "back": "Parallel processing test—it validates recovery functionality under real conditions with lower outage risk than a full cutover failover test."
+        },
+        {
+          "front": "Why must modern backup architectures include immutability in addition to off-site storage?",
+          "back": "Ransomware operators actively target accessible backup repositories; immutable (write-once-read-many) backups prevent attackers or compromised admins from deleting or encrypting recovery points."
+        },
+        {
+          "front": "What is the operational difference between a UPS and a power generator in data center resilience?",
+          "back": "A UPS delivers instantaneous battery power to prevent drops during brief brownouts or while a generator spins up; a generator sustains long-term outages using fuel."
+        },
+        {
+          "front": "If a storage controller fails every 20,000 hours on average and takes 4 hours to swap and rebuild, which metric is 20,000 hours and which is 4 hours?",
+          "back": "MTBF (Mean Time Between Failures) is 20,000 hours, and MTTR (Mean Time to Repair) is 4 hours."
+        }
+      ]
+    }
+  }
+}
